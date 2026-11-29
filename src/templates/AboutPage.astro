@@ -55,8 +55,9 @@ const groups: { heading: string; note?: string; entries: Entry[] }[] = [
       ))}
 
       <h2>{t.about.agents}</h2>
+      {agents.paragraphs.map((p) => <p>{p[lang]}</p>)}
       <p>
-        {`${agents.text[lang]} ${agents.before[lang]}`}<a href={routes.notes[lang]}>{agents.link[lang]}</a>{agents.after[lang]}
+        {agents.before[lang]}<a href={routes.notes[lang]}>{agents.link[lang]}</a>{agents.after[lang]}
       </p>
     </div>
   </article>

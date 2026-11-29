@@ -144,15 +144,21 @@ export const theses: Entry[] = [
   },
 ];
 
-// The last sentence links its final word to the Notes page.
-export const agents: { text: Text; before: Text; link: Text; after: Text } = {
-  text: {
-    en: 'In my own time, I build and experiment a lot with coding agents, mainly Claude Code in the terminal under WSL, and set up a suitable environment for them with CLI tools and MCP servers. I believe that a large part of software development will happen with agents in the future.',
-    de: 'Privat entwickle und experimentiere ich viel mit Coding-Agenten, vor allem mit Claude Code im Terminal unter WSL, und richte ihnen dafür eine passende Umgebung mit CLI-Tools und MCP-Servern ein. Ich glaube, dass Softwareentwicklung zukünftig zu einem großen Teil mit Agenten stattfinden wird.',
-  },
+// Paragraphs in order; the last one ends with `before`, a link to the Notes page and `after`.
+export const agents: { paragraphs: Text[]; before: Text; link: Text; after: Text } = {
+  paragraphs: [
+    {
+      en: 'In my own time, I build and experiment a lot with coding agents, mainly Claude Code in the terminal under WSL, and set up a suitable environment for them with CLI tools and MCP servers. I believe that a large part of software development will happen with agents in the future.',
+      de: 'Privat entwickle und experimentiere ich viel mit Coding-Agenten, vor allem mit Claude Code im Terminal unter WSL, und richte ihnen dafür eine passende Umgebung mit CLI-Tools und MCP-Servern ein. Ich glaube, dass Softwareentwicklung zukünftig zu einem großen Teil mit Agenten stattfinden wird.',
+    },
+    {
+      en: 'For use in a company, I consider the infrastructure around the agents very important; the LLM behind them should be easy to swap. Agents have to work in clearly separated, secure environments and have only the access they need for their task. Within those limits, they should in turn be able to move as freely as possible. What they do has to stay traceable, and in the end a human is still responsible for the result. These are exactly the questions I am working on in my master’s thesis.',
+      de: 'Für den Einsatz in einem Unternehmen halte ich die Infrastruktur um die Agenten für sehr wichtig, das LLM dahinter sollte sich einfach austauschen lassen. Agenten müssen in klar abgetrennten und sicheren Umgebungen arbeiten und nur die Zugriffe haben, die sie für ihre Aufgabe brauchen. Innerhalb dieser Grenzen dürfen sie sich dafür möglichst frei bewegen. Was sie tun, muss nachvollziehbar bleiben, und für das Ergebnis ist am Ende weiter ein Mensch verantwortlich. Mit genau diesen Fragen beschäftige ich mich auch in meiner Masterarbeit.',
+    },
+  ],
   before: {
-    en: 'I write down my personal thoughts on artificial intelligence under ',
-    de: 'Meine persönlichen Gedanken zu künstlicher Intelligenz schreibe ich unter ',
+    en: 'Beyond the technology, I think about where artificial intelligence is heading, what risks come with it and how it could change society. I write down my personal thoughts on this under ',
+    de: 'Über die Technik hinaus beschäftigt mich, wohin sich künstliche Intelligenz entwickelt, welche Risiken das mit sich bringt und wie sie die Gesellschaft verändern könnte. Meine persönlichen Gedanken dazu schreibe ich unter ',
   },
   link: { en: 'Notes', de: 'Notizen' },
   after: { en: '.', de: ' auf.' },
