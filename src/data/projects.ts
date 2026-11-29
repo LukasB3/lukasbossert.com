@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import type { Lang } from '../i18n';
+import aiSummarized from '../assets/projects/ai-summarized.webp';
 import appGenerator from '../assets/projects/app-generator.webp';
 import fahrplanUlm from '../assets/projects/fahrplan-ulm.webp';
 
@@ -16,6 +17,22 @@ export interface Project {
 
 // Newest first. A new project is one entry here plus one image in src/assets/projects.
 export const projects: Project[] = [
+  {
+    name: { en: 'AI, summarized', de: 'AI, summarized' },
+    description: {
+      en: 'Web application with a daily overview of the latest AI news. Every morning a scheduled job runs and reads 49 sources. During the run, an LLM summarizes each story and rates its impact. The site shows a briefing for each day and a summary of every story, plus an archive and a summary of the whole week. A search finds stories by keyword or, using vector embeddings, by meaning.',
+      de: 'Webanwendung mit einem täglichen Überblick über die aktuellen KI-Nachrichten. Jeden Morgen läuft ein zeitgesteuerter Job, der 49 Quellen liest. Ein LLM fasst dabei jede Meldung zusammen und bewertet ihre Tragweite. Die Seite zeigt für jeden Tag ein Briefing und eine Zusammenfassung jeder Meldung, dazu ein Archiv sowie eine Zusammenfassung der gesamten Woche. Über eine Suche lassen sich Meldungen nach Stichwörtern oder mit Vektor-Embeddings auch nach ihrer Bedeutung finden.',
+    },
+    year: '2026',
+    stack: ['Next.js', 'Node.js', 'Supabase', 'pgvector', 'Claude API'],
+    url: 'https://ai-summarized.lukasbossert.com',
+    repo: 'https://github.com/LukasB3/ai-summarized',
+    image: aiSummarized,
+    imageAlt: {
+      en: 'The page of 28 November 2026 on AI, summarized: a blue masthead with the date, the figures of the morning\'s run and a key to the four impact levels. Below it on the left the headline "Google\'s DeepCrossAttention cuts transformer training steps with dynamic layer routing" and the day\'s summary with links, on the right the ranked stories, each with its impact level, category, impact, fit and score, and above them switches to rank by score, impact or fit and a category filter.',
+      de: 'Die Seite vom 28. November 2026 auf AI, summarized: ein blauer Seitenkopf mit dem Datum, den Zahlen des morgendlichen Laufs und einer Legende der vier Impact-Stufen. Darunter links die Überschrift „Google\'s DeepCrossAttention cuts transformer training steps with dynamic layer routing“ und die Zusammenfassung des Tages mit Links, rechts die Rangliste der Meldungen, jeweils mit Impact-Stufe, Kategorie, Impact, Fit und Score, darüber Schalter für die Sortierung nach Score, Impact oder Fit und ein Kategoriefilter.',
+    },
+  },
   {
     name: { en: 'Fahrplan Ulm', de: 'Fahrplan Ulm' },
     description: {
