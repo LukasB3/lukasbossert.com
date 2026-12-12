@@ -27,7 +27,7 @@ const mail: Inline = { text: site.email, href: `mailto:${site.email}` };
 
 const en: Record<'legal' | 'privacy', LegalDoc> = {
   legal: {
-    updated: 'Last updated: November 2026',
+    updated: 'Last updated: December 2026',
     sections: [
       {
         id: 'provider',
@@ -67,7 +67,7 @@ const en: Record<'legal' | 'privacy', LegalDoc> = {
     ],
   },
   privacy: {
-    updated: 'Last updated: November 2026',
+    updated: 'Last updated: December 2026',
     sections: [
       {
         id: 'summary',
@@ -160,7 +160,7 @@ const en: Record<'legal' | 'privacy', LegalDoc> = {
 
 const de: Record<'legal' | 'privacy', LegalDoc> = {
   legal: {
-    updated: 'Stand: November 2026',
+    updated: 'Stand: Dezember 2026',
     sections: [
       {
         id: 'provider',
@@ -197,7 +197,7 @@ const de: Record<'legal' | 'privacy', LegalDoc> = {
     ],
   },
   privacy: {
-    updated: 'Stand: November 2026',
+    updated: 'Stand: Dezember 2026',
     sections: [
       {
         id: 'summary',
