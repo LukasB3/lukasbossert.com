@@ -131,7 +131,7 @@ const en: Record<'legal' | 'privacy', LegalDoc> = {
         id: 'email',
         heading: 'Email',
         body: [
-          'If you email me, I process your address and message in order to reply (Art. 6 (1) (b) and (f) GDPR) and delete them once they are no longer needed. My mailbox is with Gmail, a service of Google (Google Ireland Limited, Dublin, Ireland); Google is certified under the EU-US Data Privacy Framework.',
+          'If you email me, I process your address and message in order to reply (Art. 6 (1) (b) and (f) GDPR) and delete them once they are no longer needed. My mailbox is with Proton Mail, a service of Proton AG (Geneva, Switzerland); the European Commission has found that Switzerland ensures an adequate level of data protection.',
         ],
       },
       {
@@ -261,7 +261,7 @@ const de: Record<'legal' | 'privacy', LegalDoc> = {
         id: 'email',
         heading: 'E-Mail',
         body: [
-          'Wenn Sie mir eine E-Mail schreiben, verarbeite ich Ihre Adresse und Ihre Nachricht, um zu antworten (Art. 6 Abs. 1 lit. b und f DSGVO), und lösche sie, sobald sie nicht mehr benötigt werden. Mein Postfach liegt bei Gmail, einem Dienst von Google (Google Ireland Limited, Dublin, Irland); Google ist unter dem EU-US Data Privacy Framework zertifiziert.',
+          'Wenn Sie mir eine E-Mail schreiben, verarbeite ich Ihre Adresse und Ihre Nachricht, um zu antworten (Art. 6 Abs. 1 lit. b und f DSGVO), und lösche sie, sobald sie nicht mehr benötigt werden. Mein Postfach liegt bei Proton Mail, einem Dienst der Proton AG (Genf, Schweiz); für die Schweiz hat die Europäische Kommission ein angemessenes Datenschutzniveau festgestellt.',
         ],
       },
       {
