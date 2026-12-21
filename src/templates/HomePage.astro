@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Pipeline from '../components/Pipeline.astro';
-import { routes, ui, type Lang, type NavKey } from '../i18n';
+import { routes, site, ui, type Lang, type NavKey } from '../i18n';
 
 interface Props {
   lang: Lang;
@@ -26,8 +26,8 @@ const keys: NavKey[] = ['about', 'projects', 'notes', 'contact'];
   </Fragment>
   <div class="poster">
     <h1>{t.tagline}</h1>
+    <p class="byline"><strong>{site.name}</strong> {t.where}</p>
   </div>
-  <p slot="footer" class="where">{t.where}</p>
 </Base>
 
 <style>
@@ -137,10 +137,35 @@ const keys: NavKey[] = ['about', 'projects', 'notes', 'contact'];
     text-wrap: balance;
   }
 
-  .where {
-    margin: 0;
-    max-width: 30ch;
+  /* Whose sentence that is: the name and the job line, on one line where the window is wide enough. */
+  .byline {
+    margin: clamp(0.75rem, 2vh, 1.1rem) 0 0;
+    font-size: 1.125rem;
     line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  .byline strong {
+    margin-right: 0.45em;
+    font-weight: 700;
+    font-variation-settings: 'wdth' 110;
+    letter-spacing: -0.02em;
+  }
+
+  @media (max-width: 720px) {
+    .byline strong {
+      display: block;
+    }
+  }
+
+  /* A short phone window: the byline gives its height back to the pipeline. */
+  @media (max-width: 720px) and (max-height: 620px) {
+    .byline {
+      font-size: 1rem;
+    }
+    .byline strong {
+      display: inline;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
