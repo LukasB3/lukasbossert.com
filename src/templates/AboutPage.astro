@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import LinkList from '../components/LinkList.astro';
 import Rail from '../components/Rail.astro';
-import Who from '../components/Who.astro';
 import { routes, ui, type Lang } from '../i18n';
 import { intro, tech, applications, theses, agents, type Entry } from '../data/about';
 
@@ -22,6 +21,8 @@ const stations = [
   { label: t.about.tech, href: '#tech' },
   { label: t.about.agents, href: '#ai' },
 ];
+// The rail ends in the other three sections.
+const ends = (['projects', 'notes', 'contact'] as const).map((k) => ({ label: t.nav[k], href: routes[k][lang] }));
 // The page ends by pointing on: the two sections a reader goes to from here, with their one-liners from the home page.
 const next = (['projects', 'contact'] as const).map((k) => ({ title: t.nav[k], detail: t.navInfo[k], href: routes[k][lang] }));
 ---
@@ -30,8 +31,7 @@ const next = (['projects', 'contact'] as const).map((k) => ({ title: t.nav[k], d
   <article class="page">
     <header class="page-head">
       <h1 class="page-title">{t.about.title}</h1>
-      <Who lang={lang} />
-      <Rail lang={lang} stations={stations} ends={next.map((n) => ({ label: n.title, href: n.href }))} />
+      <Rail lang={lang} stations={stations} ends={ends} />
     </header>
     <div class="page-body about">
       {intro.map((p) => <p>{p[lang]}</p>)}

@@ -137,6 +137,11 @@ const keys: NavKey[] = ['about', 'projects', 'notes', 'contact'];
     text-wrap: balance;
   }
 
+  /* The German sentence is a quarter longer: a wider block keeps it at three lines on a laptop, so the pipeline keeps its height. */
+  h1:lang(de) {
+    max-width: 33ch;
+  }
+
   /* Whose sentence that is: the name and the job line, on one line where the window is wide enough. */
   .byline {
     margin: clamp(0.75rem, 2vh, 1.1rem) 0 0;
