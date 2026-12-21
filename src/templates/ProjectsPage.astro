@@ -27,7 +27,7 @@ const ends = (['about', 'contact'] as const).map((k) => ({ label: t.nav[k], href
       {projects.map((p) => (
         <section class="project" id={p.id}>
           <a class="project-shot" href={p.url} target="_blank" rel="noopener" tabindex="-1">
-            <Image src={p.image} alt={p.imageAlt[lang]} widths={[640, 960, 1280, 2000]} sizes="(min-width: 900px) 55vw, 92vw" />
+            <Image src={p.image} alt={p.imageAlt[lang]} widths={[640, 960, 1280, 2000]} sizes="(min-width: 1000px) 55vw, 92vw" />
           </a>
           <h2 class="project-name">
             <a href={p.url} target="_blank" rel="noopener">{p.name[lang]}</a>
