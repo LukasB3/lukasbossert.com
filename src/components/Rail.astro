@@ -1,0 +1,35 @@
+---
+import { ui, type Lang } from '../i18n';
+
+interface Stop {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  lang: Lang;
+  /** The sections of this page, in reading order. */
+  stations: Stop[];
+  /** The pages a reader goes to from here. */
+  ends?: Stop[];
+}
+
+const { lang, stations, ends = [] } = Astro.props;
+const t = ui[lang].rail;
+---
+
+<nav class="rail" aria-label={t.label} data-rail>
+  <ol class="rail-stations">
+    {stations.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+  </ol>
+  {ends.length > 0 && (
+    <ul class="rail-ends" aria-label={t.next}>
+      {ends.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+    </ul>
+  )}
+</nav>
+
+<script>
+  import { mount } from '../scripts/rail';
+  document.querySelectorAll<HTMLElement>('[data-rail]').forEach(mount);
+</script>
