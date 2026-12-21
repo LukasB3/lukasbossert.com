@@ -12,8 +12,8 @@ export interface Entry {
 
 export const intro: Text[] = [
   {
-    en: 'Since 2023 I have been a working student in the data engineering team at Stadtwerke Ulm/Neu-Ulm (SWU), where I develop Python services, REST APIs and automated data pipelines and model the underlying databases. Alongside this, I’m studying Intelligent Systems (M.Sc.) at Technische Hochschule Ulm.',
-    de: 'Seit 2023 arbeite ich als Werkstudent im Data Engineering Team der Stadtwerke Ulm/Neu-Ulm (SWU). Dort entwickle ich Python-Services, REST-APIs und automatisierte Datenpipelines und modelliere die zugehörigen Datenbanken. Daneben studiere ich Intelligent Systems (M.Sc.) an der Technischen Hochschule Ulm.',
+    en: 'Since 2023 I have been working as a data engineer at Stadtwerke Ulm/Neu-Ulm (SWU), as a working student alongside my studies. I develop Python services, REST APIs and automated data pipelines and model the underlying databases. I’m studying Intelligent Systems (M.Sc.) at Technische Hochschule Ulm.',
+    de: 'Seit 2023 arbeite ich als Data Engineer bei den Stadtwerken Ulm/Neu-Ulm (SWU), als Werkstudent neben dem Studium. Ich entwickle Python-Services, REST-APIs und automatisierte Datenpipelines und modelliere die zugehörigen Datenbanken. Ich studiere Intelligent Systems (M.Sc.) an der Technischen Hochschule Ulm.',
   },
   {
     en: 'Working in a team and in close coordination with the business departments, I see these applications through from gathering requirements to running them in production. The services run in Docker containers, deployed and operated via Portainer. What matters to me is that applications and pipelines not only work today, but can also be understood and further developed by others tomorrow. That is why I put particular emphasis on error handling, validation, testing and documentation.',
