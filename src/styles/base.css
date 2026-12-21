@@ -143,6 +143,19 @@ main {
   color: var(--accent);
 }
 
+/* The other language: after the sections and a step apart from them, since it is not one of them.
+   On the legal pages, which have no sections, it stands alone on the right. */
+.lang-switch {
+  margin-left: 0.75rem;
+  color: var(--ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wordmark + .lang-switch {
+  margin-left: auto;
+}
+
 /* Phones: wordmark and sections share one line; the type scales down so the German labels fit at 320px. */
 @media (max-width: 720px) {
   .site-header,
@@ -153,10 +166,16 @@ main {
   .site-header {
     font-size: clamp(0.8rem, 4.1vw, var(--text));
   }
+  /* The line is full: on phones the other language is in the footer only. */
+  .lang-switch {
+    display: none;
+  }
+  /* A finger gets 44px of height on every link, without the line growing. */
   .wordmark,
   .site-nav a {
-    padding-block: 0.6rem;
-    margin-block: -0.6rem;
+    display: block;
+    padding-block: 0.65rem;
+    margin-block: -0.65rem;
   }
 }
 
@@ -400,11 +419,14 @@ main {
   margin-top: 1.25rem;
 }
 
+/* The padding only makes the row easier to hit; the negative margin keeps the rows where they were. */
 .links a {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.25rem 1.25rem;
+  padding-block: 0.4rem;
+  margin-block: -0.4rem;
   text-decoration: none;
 }
 
@@ -427,8 +449,9 @@ main {
 
 /* About */
 
+/* 37.5rem holds about 75 characters of running text; wider and the eye loses the next line. */
 .about {
-  --measure: 40rem;
+  --measure: 37.5rem;
 }
 
 .about p,
@@ -687,6 +710,13 @@ main {
   margin-top: 1rem;
 }
 
+@media (pointer: coarse) {
+  .project-links a {
+    padding-block: 0.6rem;
+    margin-block: -0.6rem;
+  }
+}
+
 /* Footer */
 
 .site-footer {
@@ -731,5 +761,54 @@ main {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+}
+
+/* Printed or saved as a PDF: the text in one column, every entry open (print.ts opens them where this rule is not enough), nothing to click on. */
+@media print {
+  .skip,
+  .site-header,
+  .rail,
+  .footer-nav,
+  .entry-mark {
+    display: none;
+  }
+
+  .page {
+    display: block;
+    padding-top: 1.5rem;
+  }
+
+  .page-body,
+  .about,
+  .projects {
+    max-width: none;
+  }
+
+  .entry summary {
+    display: block;
+  }
+
+  .entry-label,
+  .entry-short {
+    display: block;
+  }
+
+  .entry-long {
+    padding-left: 0;
+  }
+
+  .entry::details-content {
+    content-visibility: visible;
+    block-size: auto;
+  }
+
+  .entries li,
+  .project {
+    break-inside: avoid;
+  }
+
+  h2 {
+    break-after: avoid;
   }
 }
