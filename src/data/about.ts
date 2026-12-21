@@ -130,16 +130,16 @@ export const theses: Entry[] = [
     label: { en: 'Master’s thesis', de: 'Masterarbeit' },
     meta: { en: 'SWU, November 2026 to April 2027', de: 'SWU, November 2026 bis April 2027' },
     short: {
-      en: 'Self-hosted platform on which coding agents develop software in isolated sandboxes and review each other’s work.',
-      de: 'Selbst gehostete Plattform, auf der Coding-Agenten in isolierten Sandboxes Software entwickeln und sich gegenseitig reviewen.',
+      en: 'Self-hosted platform on which coding agents develop software in isolated sandboxes, verified by automated tests and a reviewer agent.',
+      de: 'Selbst gehostete Plattform, auf der Coding-Agenten in isolierten Sandboxes Software entwickeln, geprüft durch automatisierte Tests und einen Reviewer-Agenten.',
     },
     title: {
-      en: 'Design and Evaluation of a Self-Hosted, Sandboxed Platform for Autonomous Coding Agents: Self- vs. Cross-Model Code Review with Open-Weight LLMs',
-      de: 'Design and Evaluation of a Self-Hosted, Sandboxed Platform for Autonomous Coding Agents: Self- vs. Cross-Model Code Review with Open-Weight LLMs',
+      en: 'Verifying Open-Weight LLM Coding Agents: A Self-Hosted, Sandboxed Platform with Automated Tests, Self-Review and Cross-Model Review',
+      de: 'Verifying Open-Weight LLM Coding Agents: A Self-Hosted, Sandboxed Platform with Automated Tests, Self-Review and Cross-Model Review',
     },
     long: {
-      en: 'Building a model-agnostic platform on which coding agents autonomously implement medium-sized software projects in isolated sandboxes. A coder agent writes the code, a reviewer agent checks it. The platform runs on self-hosted open-weight models so that sensitive data can be processed as well. The research question is whether the reviewer improves the success rate, and whether it helps if the reviewer uses a different model than the coder.',
-      de: 'Aufbau einer modellagnostischen Plattform, auf der Coding-Agenten in isolierten Sandboxes mittelgroße Softwareprojekte automatisiert umsetzen. Ein Coder-Agent entwickelt, ein Reviewer-Agent prüft. Die Plattform läuft mit selbst gehosteten Open-Weight-Modellen, damit auch sensible Daten verarbeitet werden dürfen. Wissenschaftlich möchte ich untersuchen, ob der Reviewer die Erfolgsrate verbessert und ob es hilft, wenn er ein anderes Modell nutzt als der Coder.',
+      en: 'I am building a model-agnostic platform on which coding agents autonomously implement medium-sized software projects. Security is a core focus: each agent is contained in a sandbox with no network access and no credentials, and everything runs on self-hosted open-weight models, so that source code and sensitive data never leave the company. Every result is verified in layers, by automated tests and then by a reviewer agent, and reaches the team as a GitLab merge request. The research question is how much each layer improves the success rate, and whether a reviewer on a different model helps more than one on the same model.',
+      de: 'Ich baue eine modellagnostische Plattform, auf der Coding-Agenten mittelgroße Softwareprojekte automatisiert umsetzen. Sicherheit ist ein zentraler Schwerpunkt: Jeder Agent ist in einer Sandbox ohne Netzwerkzugriff und ohne Zugangsdaten eingeschlossen, und alles läuft auf selbst gehosteten Open-Weight-Modellen, damit Quellcode und sensible Daten das Unternehmen nie verlassen. Jedes Ergebnis wird in mehreren Stufen geprüft, erst durch automatisierte Tests und dann durch einen Reviewer-Agenten, und erreicht das Team als GitLab-Merge-Request. Die Forschungsfrage ist, wie stark jede Stufe die Erfolgsrate verbessert und ob ein Reviewer mit einem anderen Modell mehr hilft als einer mit demselben Modell.',
     },
   },
 ];
