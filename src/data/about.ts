@@ -12,12 +12,12 @@ export interface Entry {
 
 export const intro: Text[] = [
   {
-    en: 'I’m studying Intelligent Systems (M.Sc.) at Technische Hochschule Ulm and have been working as a working student in the data engineering team at Stadtwerke Ulm/Neu-Ulm (SWU) since 2023.',
-    de: 'Ich studiere Intelligent Systems (M.Sc.) an der Technischen Hochschule Ulm und arbeite seit 2023 als Werkstudent im Data Engineering Team der Stadtwerke Ulm/Neu-Ulm (SWU).',
+    en: 'Since 2023 I have been working as a data engineer at Stadtwerke Ulm/Neu-Ulm (SWU), as a working student alongside my studies. I develop Python services, REST APIs and automated data pipelines and model the underlying databases. I’m studying Intelligent Systems (M.Sc.) at Technische Hochschule Ulm.',
+    de: 'Seit 2023 arbeite ich als Data Engineer bei den Stadtwerken Ulm/Neu-Ulm (SWU), als Werkstudent neben dem Studium. Ich entwickle Python-Services, REST-APIs und automatisierte Datenpipelines und modelliere die zugehörigen Datenbanken. Ich studiere Intelligent Systems (M.Sc.) an der Technischen Hochschule Ulm.',
   },
   {
-    en: 'My focus there is on developing Python services, REST APIs and automated data pipelines, and on modeling the underlying databases. Working in a team and in close coordination with the business departments, I see these applications through from gathering requirements to running them in production. The services run in Docker containers, deployed and operated via Portainer. What matters to me is that applications and pipelines not only work today, but can also be understood and further developed by others tomorrow. That is why I put particular emphasis on error handling, validation, testing and documentation.',
-    de: 'Mein Schwerpunkt dort ist die Entwicklung von Python-Services, REST-APIs, automatisierten Datenpipelines sowie die Modellierung der zugehörigen Datenbanken. Im Team und in enger Abstimmung mit den Fachbereichen begleite ich diese Anwendungen von der Anforderungsaufnahme bis hin zum produktiven Betrieb. Die Services laufen containerisiert mit Docker, Deployment und Betrieb erfolgen über Portainer. Dabei ist mir wichtig, dass Anwendungen und Pipelines nicht nur heute funktionieren, sondern auch morgen von anderen verstanden und weiterentwickelt werden können. Deshalb lege ich besonderen Wert auf Fehlerbehandlung, Validierung, Tests und Dokumentation.',
+    en: 'Working in a team and in close coordination with the business departments, I see these applications through from gathering requirements to running them in production. The services run in Docker containers, deployed and operated via Portainer. What matters to me is that applications and pipelines not only work today, but can also be understood and further developed by others tomorrow. That is why I put particular emphasis on error handling, validation, testing and documentation.',
+    de: 'Im Team und in enger Abstimmung mit den Fachbereichen begleite ich diese Anwendungen von der Anforderungsaufnahme bis hin zum produktiven Betrieb. Die Services laufen containerisiert mit Docker, Deployment und Betrieb erfolgen über Portainer. Dabei ist mir wichtig, dass Anwendungen und Pipelines nicht nur heute funktionieren, sondern auch morgen von anderen verstanden und weiterentwickelt werden können. Deshalb lege ich besonderen Wert auf Fehlerbehandlung, Validierung, Tests und Dokumentation.',
   },
 ];
 
@@ -37,7 +37,7 @@ export const applications: Entry[] = [
       de: 'Microservices und Datenpipelines, die Marktdaten automatisiert ins Energiehandelssystem liefern.',
     },
     long: {
-      en: 'The microservices connect external data sources to the trading system, while the pipelines fetch and process market data on a regular schedule. Failures trigger an email alert, the code is covered by automated tests, and the business requirements are documented in feature files.',
+      en: 'The microservices connect external data sources to the trading system, while the pipelines fetch and process market data on a regular schedule. If something fails, monitoring sends an alert by email, the code is covered by automated tests, and the business requirements are documented in feature files.',
       de: 'Die Microservices binden externe Datenquellen an das Handelssystem an, die Pipelines rufen Marktdaten periodisch ab und bereiten sie auf. Bei Fehlern informiert ein Monitoring per E-Mail, automatisierte Tests sichern den Code ab, und die Fachanforderungen sind in Feature Files dokumentiert.',
     },
   },
@@ -48,7 +48,7 @@ export const applications: Entry[] = [
       de: 'Plattform für Monitoring, Reporting und Planung der Ladeinfrastruktur, mit Dashboard und automatisierten Kundenberichten.',
     },
     long: {
-      en: 'A central backend retrieves data from external sources (charging sessions, station data, etc.) and stores it in a database. Two services access it via an API. The dashboard covers analytics and includes a back office for managing charging stations and charge points. The reporting service lets you configure which customers automatically receive reports on their charging stations, covering station utilization and the energy delivered over a chosen period.',
+      en: 'A central backend retrieves data from external sources (charging sessions, station data, etc.) and stores it in a database. Two services access it via an API. The dashboard covers analytics and includes a back office for managing charging stations and charge points. The reporting service lets you configure which customers automatically receive reports on their charging stations, for example on station utilization and the energy delivered over a chosen period.',
       de: 'Ein zentrales Backend übernimmt Daten aus externen Quellen (Ladevorgänge, Stationsdaten, etc.) und speichert sie in einer Datenbank. Zwei Services greifen über eine API darauf zu. Das Dashboard dient für Auswertungen und enthält ein Backoffice zur Verwaltung der Ladestationen und Ladepunkte. Über den Report-Service lässt sich konfigurieren, welche Kunden automatisch Berichte zu ihren Ladestationen erhalten, etwa zu Auslastung der Station und der abgegebenen Energiemenge im gewählten Zeitraum.',
     },
   },
@@ -70,7 +70,7 @@ export const applications: Entry[] = [
       de: 'Machine-Learning-Modell (LightGBM), das den Zeitpunkt der Netzhöchstlast prognostiziert.',
     },
     long: {
-      en: 'It is based on historical grid load data and external factors such as weather and public holidays. From these, calendar, temperature and lag features, among others, are derived to capture typical load behaviour. When a grid peak load is forecast, the application automatically notifies the business department by email.',
+      en: 'It is based on historical grid load data and external factors such as weather and public holidays. From these, calendar, temperature and lag features, among others, are derived to capture typical load behavior. When a grid peak load is forecast, the application automatically notifies the business department by email.',
       de: 'Grundlage sind historische Netzlastdaten und externe Einflussfaktoren wie Wetter und Feiertage. Daraus werden unter anderem Kalender-, Temperatur- und Lag-Features abgeleitet, die das typische Lastverhalten abbilden. Wird eine Netzhöchstlast prognostiziert, benachrichtigt die Anwendung den Fachbereich automatisch per E-Mail.',
     },
   },
@@ -82,7 +82,7 @@ export const applications: Entry[] = [
     },
     long: {
       en: 'The interactive application (PostGIS) maps solar installations, power plants and nature reserves. In a back office, the business department maintains site and master data.',
-      de: 'Die interaktive Anwendung visualisiert PV-Anlagen, Kraftwerke und Naturschutzgebiete auf einer Karte. In einem Backoffice pflegt der Fachbereich Standort- und Stammdaten.',
+      de: 'Die interaktive Anwendung (PostGIS) visualisiert PV-Anlagen, Kraftwerke und Naturschutzgebiete auf einer Karte. In einem Backoffice pflegt der Fachbereich Standort- und Stammdaten.',
     },
   },
   {
@@ -130,16 +130,16 @@ export const theses: Entry[] = [
     label: { en: 'Master’s thesis', de: 'Masterarbeit' },
     meta: { en: 'SWU, November 2026 to April 2027', de: 'SWU, November 2026 bis April 2027' },
     short: {
-      en: 'Self-hosted platform on which coding agents develop software in isolated sandboxes and review each other’s work.',
-      de: 'Selbst gehostete Plattform, auf der Coding-Agenten in isolierten Sandboxes Software entwickeln und sich gegenseitig reviewen.',
+      en: 'Self-hosted platform on which coding agents develop software in isolated sandboxes, verified by automated tests and a reviewer agent.',
+      de: 'Selbst gehostete Plattform, auf der Coding-Agenten in isolierten Sandboxes Software entwickeln, geprüft durch automatisierte Tests und einen Reviewer-Agenten.',
     },
     title: {
-      en: 'Design and Evaluation of a Self-Hosted, Sandboxed Platform for Autonomous Coding Agents: Self- vs. Cross-Model Code Review with Open-Weight LLMs',
-      de: 'Design and Evaluation of a Self-Hosted, Sandboxed Platform for Autonomous Coding Agents: Self- vs. Cross-Model Code Review with Open-Weight LLMs',
+      en: 'Verifying Open-Weight LLM Coding Agents: A Self-Hosted, Sandboxed Platform with Automated Tests, Self-Review and Cross-Model Review',
+      de: 'Verifying Open-Weight LLM Coding Agents: A Self-Hosted, Sandboxed Platform with Automated Tests, Self-Review and Cross-Model Review',
     },
     long: {
-      en: 'Building a model-agnostic platform on which coding agents autonomously implement medium-sized software projects in isolated sandboxes. A coder agent writes the code, a reviewer agent checks it. The platform runs on self-hosted open-weight models so that sensitive data can be processed as well. The research question is whether the reviewer improves the success rate, and whether it helps if the reviewer uses a different model than the coder.',
-      de: 'Aufbau einer modellagnostischen Plattform, auf der Coding-Agenten in isolierten Sandboxes mittelgroße Softwareprojekte automatisiert umsetzen. Ein Coder-Agent entwickelt, ein Reviewer-Agent prüft. Die Plattform läuft mit selbst gehosteten Open-Weight-Modellen, damit auch sensible Daten verarbeitet werden dürfen. Wissenschaftlich möchte ich untersuchen, ob der Reviewer die Erfolgsrate verbessert und ob es hilft, wenn er ein anderes Modell nutzt als der Coder.',
+      en: 'I am building a model-agnostic platform on which coding agents autonomously implement medium-sized software projects. Security is a core focus: each agent is contained in a sandbox with no network access and no credentials, and everything runs on self-hosted open-weight models, so that source code and sensitive data never leave the company. Every result is verified in layers, by automated tests and then by a reviewer agent, and reaches the team as a GitLab merge request. The research question is how much each layer improves the success rate, and whether a reviewer on a different model helps more than one on the same model.',
+      de: 'Ich baue eine modellagnostische Plattform, auf der Coding-Agenten mittelgroße Softwareprojekte automatisiert umsetzen. Sicherheit ist ein zentraler Schwerpunkt: Jeder Agent ist in einer Sandbox ohne Netzwerkzugriff und ohne Zugangsdaten eingeschlossen, und alles läuft auf selbst gehosteten Open-Weight-Modellen, damit Quellcode und sensible Daten das Unternehmen nie verlassen. Jedes Ergebnis wird in mehreren Stufen geprüft, erst durch automatisierte Tests und dann durch einen Reviewer-Agenten, und erreicht das Team als GitLab-Merge-Request. Die Forschungsfrage ist, wie stark jede Stufe die Erfolgsrate verbessert und ob ein Reviewer mit einem anderen Modell mehr hilft als einer mit demselben Modell.',
     },
   },
 ];
