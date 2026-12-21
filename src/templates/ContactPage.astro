@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import LinkList from '../components/LinkList.astro';
-import Who from '../components/Who.astro';
 import { site, ui, type Lang } from '../i18n';
 
 interface Props {
@@ -21,10 +20,7 @@ const items = [
 
 <Base lang={lang} page="contact">
   <div class="page">
-    <header class="page-head">
-      <h1 class="page-title">{t.contact.title}</h1>
-      <Who lang={lang} />
-    </header>
+    <h1 class="page-title">{t.contact.title}</h1>
     <div class="page-body">
       <p>{t.contact.lead}</p>
       <LinkList items={items} label={t.nav.contact} />

@@ -84,7 +84,7 @@ const person = {
     <slot name="backdrop" />
     {page !== 'home' && (
       <header class="site-header">
-        <a class="wordmark" href={routes.home[lang]} aria-label={`${site.name}, ${t.nav.home}`}>{site.name}</a>
+        <a class="wordmark" href={routes.home[lang]}>{t.nav.home}</a>
         {!legalPage && (
           <nav aria-label={t.navLabel}>
             <ul class="site-nav">

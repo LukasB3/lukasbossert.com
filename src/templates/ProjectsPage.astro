@@ -11,9 +11,9 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = ui[lang];
-// The rail: one station per project, then the pages a reader goes to from here.
+// The rail: one station per project, then the other three sections.
 const stations = projects.map((p) => ({ label: p.name[lang], href: `#${p.id}` }));
-const ends = (['about', 'contact'] as const).map((k) => ({ label: t.nav[k], href: routes[k][lang] }));
+const ends = (['about', 'notes', 'contact'] as const).map((k) => ({ label: t.nav[k], href: routes[k][lang] }));
 ---
 
 <Base lang={lang} page="projects">
