@@ -157,8 +157,8 @@ export const agents: { paragraphs: Text[]; before: Text; link: Text; after: Text
     },
   ],
   before: {
-    en: 'Beyond the technology, I think about where artificial intelligence is heading, what risks come with it and how it could change society. I write down my personal thoughts on this under ',
-    de: 'Über die Technik hinaus beschäftige ich mich damit, wohin sich künstliche Intelligenz entwickelt, welche Risiken das mit sich bringt und wie sie die Gesellschaft verändern könnte. Meine persönlichen Gedanken dazu schreibe ich unter ',
+    en: 'Beyond the technology, I think about where artificial intelligence is heading, what challenges come with it and how it could change our society. I write down my personal thoughts on this under ',
+    de: 'Über die Technik hinaus beschäftige ich mich damit, wohin sich künstliche Intelligenz entwickelt, welche Herausforderungen damit verbunden sind und wie sie unsere Gesellschaft verändern könnte. Meine persönlichen Gedanken dazu schreibe ich unter ',
   },
   link: { en: 'Notes', de: 'Notizen' },
   after: { en: '.', de: ' auf.' },

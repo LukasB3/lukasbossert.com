@@ -43,7 +43,7 @@ export const ui = {
     projects: { title: 'Projects', soon: 'A few projects will be listed here soon.', live: 'Live site', source: 'Source on GitHub' },
     notes: { title: 'Notes', soon: 'Something will be posted here soon.' },
     contact: { title: 'Contact', lead: 'The easiest way to reach me is email.', email: 'Email' },
-    footer: { label: 'Legal and language', legal: 'Legal notice', privacy: 'Privacy', otherLang: 'Deutsch', otherLangLabel: 'Auf Deutsch lesen' },
+    footer: { label: 'Legal and language', legal: 'Legal notice', privacy: 'Privacy', otherLang: 'Deutsch', otherLangShort: 'DE', otherLangLabel: 'Auf Deutsch lesen' },
     chat: {
       open: 'Chat',
       title: 'Ask me',
@@ -89,7 +89,7 @@ export const ui = {
     projects: { title: 'Projekte', soon: 'Hier stehen bald ein paar Projekte.', live: 'Live ansehen', source: 'Quellcode auf GitHub' },
     notes: { title: 'Notizen', soon: 'Hier erscheint bald etwas.' },
     contact: { title: 'Kontakt', lead: 'Am einfachsten erreicht man mich per E-Mail.', email: 'E-Mail' },
-    footer: { label: 'Rechtliches und Sprache', legal: 'Impressum', privacy: 'Datenschutz', otherLang: 'English', otherLangLabel: 'Read in English' },
+    footer: { label: 'Rechtliches und Sprache', legal: 'Impressum', privacy: 'Datenschutz', otherLang: 'English', otherLangShort: 'EN', otherLangLabel: 'Read in English' },
     chat: {
       open: 'Chat',
       title: 'Fragen Sie mich',
