@@ -158,6 +158,16 @@ const keys: NavKey[] = ['about', 'projects', 'notes', 'contact'];
     }
   }
 
+  /* A short phone window: the byline gives its height back to the pipeline. */
+  @media (max-width: 720px) and (max-height: 620px) {
+    .byline {
+      font-size: 1rem;
+    }
+    .byline strong {
+      display: inline;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .station-nav a,
     .info {
