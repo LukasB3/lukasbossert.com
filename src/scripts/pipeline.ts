@@ -125,9 +125,9 @@ export function mount(canvas: HTMLCanvasElement) {
     vertical = W < 720;
 
     const gutter = parseFloat(getComputedStyle(document.querySelector('.poster') ?? document.body).paddingLeft) || 28;
-    const headline = document.querySelector('.poster h1')?.getBoundingClientRect();
+    const poster = document.querySelector('.poster')?.getBoundingClientRect();
     const footer = document.querySelector('.site-footer')?.getBoundingClientRect();
-    const top = (headline?.bottom ?? H * 0.3) + (vertical ? 28 : 48);
+    const top = (poster?.bottom ?? H * 0.3) + (vertical ? 28 : 48);
     const bottom = (footer?.top ?? H) - (vertical ? 16 : 36);
     const left = gutter + (vertical ? 24 : 0);
     const right = W - gutter - (vertical ? 24 : 0);
@@ -267,7 +267,8 @@ export function mount(canvas: HTMLCanvasElement) {
 
     for (const pass of [false, true]) {
       ctx.strokeStyle = pass ? rgba(accent, 1) : rgba(line, 1);
-      ctx.lineWidth = pass ? 1.5 : 1;
+      // The weight of the station boxes' borders and of the rail on the inner pages.
+      ctx.lineWidth = pass ? 2 : 1.5;
       ctx.beginPath();
       for (const e of edges) {
         if (e.hot !== pass) continue;
@@ -283,9 +284,9 @@ export function mount(canvas: HTMLCanvasElement) {
       const filled = n.stage === 0 || n.pulse > 0.4;
       ctx.fillStyle = filled ? rgba(ink, 1) : rgba(bg, 1);
       ctx.strokeStyle = rgba(ink, 0.8);
-      ctx.lineWidth = 1;
+      ctx.lineWidth = 1.5;
       ctx.fillRect(n.x - s, n.y - s, s * 2, s * 2);
-      ctx.strokeRect(n.x - s + 0.5, n.y - s + 0.5, s * 2 - 1, s * 2 - 1);
+      ctx.strokeRect(n.x - s + 0.75, n.y - s + 0.75, s * 2 - 1.5, s * 2 - 1.5);
     }
 
     if (still) return;
