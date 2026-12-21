@@ -561,8 +561,14 @@ main {
   transition: color 120ms;
 }
 
+/* A little more air than a space between the label and its place and date; none where the date starts a line. */
+.entry-name {
+  margin-right: 0.35em;
+}
+
+/* Place and date wrap as one piece, never in the middle of a date range. */
 .entry-meta {
-  margin-left: 0.35em;
+  display: inline-block;
   color: var(--ink-2);
   font-weight: 400;
   font-variation-settings: 'wdth' 100;

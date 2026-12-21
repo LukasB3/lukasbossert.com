@@ -46,7 +46,7 @@ const next = (['projects', 'contact'] as const).map((k) => ({ title: t.nav[k], d
                 <details class="entry">
                   <summary>
                     <span class="entry-mark" aria-hidden="true"></span>
-                    <span class="entry-label">{e.label[lang]}{e.meta && ' '}{e.meta && <span class="entry-meta">{e.meta[lang]}</span>}</span>
+                    <span class="entry-label">{e.meta ? <><span class="entry-name">{e.label[lang]}</span>{' '}<span class="entry-meta">{e.meta[lang]}</span></> : e.label[lang]}</span>
                     <span class="entry-short">{e.short[lang]}</span>
                   </summary>
                   <div class="entry-long">
