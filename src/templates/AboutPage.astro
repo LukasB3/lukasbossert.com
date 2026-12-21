@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import LinkList from '../components/LinkList.astro';
+import Rail from '../components/Rail.astro';
+import Who from '../components/Who.astro';
 import { routes, ui, type Lang } from '../i18n';
 import { intro, tech, applications, theses, agents, type Entry } from '../data/about';
 
@@ -10,9 +12,15 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = ui[lang];
-const groups: { heading: string; note?: string; entries: Entry[] }[] = [
-  { heading: t.about.applications, note: t.about.applicationsNote, entries: applications },
-  { heading: t.about.theses, entries: theses },
+const groups: { id: string; heading: string; note?: string; entries: Entry[] }[] = [
+  { id: 'applications', heading: t.about.applications, note: t.about.applicationsNote, entries: applications },
+  { id: 'theses', heading: t.about.theses, entries: theses },
+];
+// The rail's stations, in the order the sections appear below.
+const stations = [
+  ...groups.map((g) => ({ label: g.heading, href: `#${g.id}` })),
+  { label: t.about.tech, href: '#tech' },
+  { label: t.about.agents, href: '#ai' },
 ];
 // The page ends by pointing on: the two sections a reader goes to from here, with their one-liners from the home page.
 const next = (['projects', 'contact'] as const).map((k) => ({ title: t.nav[k], detail: t.navInfo[k], href: routes[k][lang] }));
@@ -20,22 +28,16 @@ const next = (['projects', 'contact'] as const).map((k) => ({ title: t.nav[k], d
 
 <Base lang={lang} page="about">
   <article class="page">
-    <h1 class="page-title">{t.about.title}</h1>
+    <header class="page-head">
+      <h1 class="page-title">{t.about.title}</h1>
+      <Who lang={lang} />
+      <Rail lang={lang} stations={stations} ends={next.map((n) => ({ label: n.title, href: n.href }))} />
+    </header>
     <div class="page-body about">
       {intro.map((p) => <p>{p[lang]}</p>)}
 
-      <h2>{t.about.tech}</h2>
-      <dl class="tech">
-        {tech.map((row) => (
-          <div>
-            <dt>{row.label[lang]}</dt>
-            <dd>{row.items}</dd>
-          </div>
-        ))}
-      </dl>
-
       {groups.map((g) => (
-        <section>
+        <section id={g.id}>
           <h2>{g.heading}</h2>
           {g.note && <p class="entries-note">{g.note}</p>}
           <ul class="entries">
@@ -43,7 +45,8 @@ const next = (['projects', 'contact'] as const).map((k) => ({ title: t.nav[k], d
               <li>
                 <details class="entry">
                   <summary>
-                    <span class="entry-label">{e.label[lang]}{e.meta && ' '}{e.meta && <span class="entry-meta">{e.meta[lang]}</span>}</span>
+                    <span class="entry-mark" aria-hidden="true"></span>
+                    <span class="entry-label">{e.meta ? <><span class="entry-name">{e.label[lang]}</span>{' '}<span class="entry-meta">{e.meta[lang]}</span></> : e.label[lang]}</span>
                     <span class="entry-short">{e.short[lang]}</span>
                   </summary>
                   <div class="entry-long">
@@ -57,11 +60,25 @@ const next = (['projects', 'contact'] as const).map((k) => ({ title: t.nav[k], d
         </section>
       ))}
 
-      <h2>{t.about.agents}</h2>
-      {agents.paragraphs.map((p) => <p>{p[lang]}</p>)}
-      <p>
-        {agents.before[lang]}<a href={routes.notes[lang]}>{agents.link[lang]}</a>{agents.after[lang]}
-      </p>
+      <section id="tech">
+        <h2>{t.about.tech}</h2>
+        <dl class="tech">
+          {tech.map((row) => (
+            <div>
+              <dt>{row.label[lang]}</dt>
+              <dd>{row.items}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section id="ai">
+        <h2>{t.about.agents}</h2>
+        {agents.paragraphs.map((p) => <p>{p[lang]}</p>)}
+        <p>
+          {agents.before[lang]}<a href={routes.notes[lang]}>{agents.link[lang]}</a>{agents.after[lang]}
+        </p>
+      </section>
 
       <LinkList items={next} />
     </div>

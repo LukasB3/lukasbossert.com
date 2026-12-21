@@ -143,20 +143,26 @@ main {
   color: var(--accent);
 }
 
-/* Phones: wordmark and sections share one line; the type scales down so the German labels fit at 320px. */
+/* Phones: the name on its own line, the sections on one line below it; their type scales down so the German labels fit at 320px. */
 @media (max-width: 720px) {
-  .site-header,
+  .site-header {
+    display: grid;
+    justify-items: start;
+    gap: 0.9rem;
+    padding-top: 1.1rem;
+  }
+  .site-header nav {
+    margin-left: 0;
+  }
   .site-nav {
     flex-wrap: nowrap;
-    gap: clamp(0.6rem, 3.6vw, 1.5rem);
-  }
-  .site-header {
-    font-size: clamp(0.8rem, 4.1vw, var(--text));
+    gap: clamp(0.7rem, 4.4vw, 1.5rem);
+    font-size: clamp(0.875rem, 4.3vw, var(--text));
   }
   .wordmark,
   .site-nav a {
-    padding-block: 0.6rem;
-    margin-block: -0.6rem;
+    padding-block: 0.45rem;
+    margin-block: -0.45rem;
   }
 }
 
@@ -193,9 +199,17 @@ main {
   align-content: start;
 }
 
-@media (min-width: 900px) {
+@media (max-width: 720px) {
   .page {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    padding-top: 2.25rem;
+  }
+}
+
+/* Two columns from here up: below it the text column would get too narrow to read.
+   The left column never gets narrower than its longest word, so a one-word title (Datenschutz) stays out of the text. */
+@media (min-width: 1000px) {
+  .page {
+    grid-template-columns: minmax(min-content, 5fr) minmax(0, 7fr);
   }
 }
 
@@ -208,6 +222,31 @@ main {
   view-transition-name: title;
 }
 
+/* Whose page this is: the name and the job line from the home page. */
+.who {
+  max-width: 26rem;
+  margin: 1.4rem 0 0;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.who strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.375rem;
+  font-weight: 700;
+  font-variation-settings: 'wdth' 110;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+/* Phones: the name already stands right above, in the header. */
+@media (max-width: 720px) {
+  .who strong {
+    display: none;
+  }
+}
+
 .page-body {
   max-width: 34rem;
   padding-top: 0.6em;
@@ -216,6 +255,159 @@ main {
 .page-body > p:first-child {
   font-size: 1.3rem;
   line-height: 1.4;
+}
+
+.page-body section[id] {
+  scroll-margin-top: 2rem;
+}
+
+/* Station rail: the page's sections as stations of a pipeline, like the ones on the home page.
+   One line runs from the source at the top through every station. */
+
+.rail {
+  --rail-gap: 0.75rem;
+  --rail-x: 1.75rem;
+  margin-top: 1.5rem;
+}
+
+.rail-stations,
+.rail-ends {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rail-stations {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: var(--rail-gap);
+}
+
+/* The source the line starts from, and the line. */
+.rail-stations::before {
+  content: '';
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-left: calc(var(--rail-x) - 0.4rem);
+  background: var(--ink);
+}
+
+.rail-stations::after {
+  content: '';
+  position: absolute;
+  top: 0.8rem;
+  bottom: 0;
+  left: calc(var(--rail-x) - 0.75px);
+  width: 1.5px;
+  background: var(--line);
+}
+
+.rail-stations li {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+}
+
+.rail-stations a {
+  display: block;
+  padding: 0.6rem 0.85rem;
+  border: 1.5px solid var(--ink);
+  background: var(--bg);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 120ms, color 120ms, border-color 120ms;
+}
+
+.rail-stations a:hover,
+.rail-stations a:focus-visible {
+  border-color: var(--accent);
+}
+
+/* Where the reader is (set by rail.ts): the station of the section being read, or the source above the first section. */
+.rail-stations a[aria-current] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.rail-stations::before {
+  transition: background-color 120ms;
+}
+
+.rail[data-at-source] .rail-stations::before {
+  background: var(--accent);
+}
+
+/* Narrow windows: the rail sits under the title and ends at its last station. */
+.rail-ends {
+  display: none;
+}
+
+/* Beside the text: the line runs on past the last station and ends in the pages to go to next. */
+@media (min-width: 1000px) {
+  .rail {
+    --rail-gap: 1.5rem;
+    --ends-gap: 3rem;
+    margin-top: 2rem;
+  }
+
+  .rail-stations {
+    padding-bottom: var(--rail-gap);
+  }
+
+  .rail-stations a {
+    padding: 0.45rem 0.85rem;
+  }
+
+  .rail-ends {
+    display: flex;
+    gap: 0 var(--ends-gap);
+  }
+
+  .rail-ends li {
+    position: relative;
+    padding-top: 2.4rem;
+  }
+
+  /* The sink, the line dropping into it, and the line across from the first sink to the last. */
+  .rail-ends li::before {
+    content: '';
+    position: absolute;
+    top: 1.1rem;
+    left: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 1.5px solid var(--ink);
+  }
+
+  .rail-ends li::after,
+  .rail-ends li:not(:last-child) a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: calc(0.375rem - 0.75px);
+    background: var(--line);
+  }
+
+  .rail-ends li::after {
+    width: 1.5px;
+    height: 1.1rem;
+  }
+
+  .rail-ends li:not(:last-child) a::before {
+    width: calc(100% + var(--ends-gap) + 1.5px);
+    height: 1.5px;
+  }
+}
+
+/* The rail stays in view while the text scrolls, if the window is tall enough to hold it. */
+@media (min-width: 1000px) and (min-height: 30rem) {
+  .rail {
+    position: sticky;
+    top: 1.5rem;
+  }
 }
 
 /* Link list (contact, projects) */
@@ -318,7 +510,7 @@ main {
 
 .entry summary {
   display: grid;
-  grid-template-columns: 1.6rem 1fr;
+  grid-template-columns: 2.25rem 1fr;
   cursor: pointer;
   list-style: none;
 }
@@ -327,26 +519,38 @@ main {
   display: none;
 }
 
-/* Plus that turns into a minus when open */
-.entry summary::before,
-.entry summary::after {
-  content: '';
+/* A small box with a plus that turns into a minus when open: it says the entry opens. */
+.entry-mark {
   grid-area: 1 / 1;
+  position: relative;
+  box-sizing: content-box;
+  width: 1.125rem;
+  height: 1.125rem;
   /* Centred on the label's first line, also when the label wraps. */
   align-self: start;
-  margin-top: calc(0.75em - 1px);
-  margin-top: calc(0.5lh - 1px);
-  width: 0.7rem;
+  margin-top: calc(0.75em - 0.5625rem - 1.5px);
+  margin-top: calc(0.5lh - 0.5625rem - 1.5px);
+  border: 1.5px solid currentColor;
+  transition: border-color 120ms;
+}
+
+.entry-mark::before,
+.entry-mark::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 1px);
+  left: calc(50% - 0.3125rem);
+  width: 0.625rem;
   height: 2px;
   background: currentColor;
   transition: transform 160ms, background-color 120ms;
 }
 
-.entry summary::after {
+.entry-mark::after {
   transform: rotate(90deg);
 }
 
-.entry[open] summary::after {
+.entry[open] .entry-mark::after {
   transform: rotate(90deg) scaleX(0);
 }
 
@@ -357,8 +561,14 @@ main {
   transition: color 120ms;
 }
 
+/* A little more air than a space between the label and its place and date; none where the date starts a line. */
+.entry-name {
+  margin-right: 0.35em;
+}
+
+/* Place and date wrap as one piece, never in the middle of a date range. */
 .entry-meta {
-  margin-left: 0.35em;
+  display: inline-block;
   color: var(--ink-2);
   font-weight: 400;
   font-variation-settings: 'wdth' 100;
@@ -366,7 +576,7 @@ main {
 
 .entry-short {
   grid-column: 2;
-  color: var(--ink-2);
+  color: var(--ink);
 }
 
 .entry summary:hover,
@@ -381,7 +591,7 @@ main {
 }
 
 .entry-long {
-  padding: 0.75rem 0 0.5rem 1.6rem;
+  padding: 0.75rem 0 0.5rem 2.25rem;
 }
 
 .entry-long p {
