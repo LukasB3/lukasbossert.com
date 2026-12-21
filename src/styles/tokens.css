@@ -10,6 +10,8 @@
   --font: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
 
   --gutter: clamp(20px, 4vw, 64px);
+  /* What the floating chat button takes from the right edge (1.25rem + 3.25rem), plus 1rem of air. */
+  --chat-clear: 5.5rem;
   --text: 1.0625rem;
   --poster: clamp(1.8rem, 0.9rem + 3.3vw, 3.9rem);
   --title: clamp(2.5rem, 1.4rem + 5vw, 5.5rem);

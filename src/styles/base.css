@@ -78,6 +78,12 @@ canvas {
   top: 1rem;
 }
 
+/* The link rule above would turn the text accent on the accent block. */
+.skip:hover,
+.skip:focus-visible {
+  color: var(--bg);
+}
+
 .site-header,
 main,
 .site-footer {
@@ -123,8 +129,13 @@ main {
   color: var(--ink-2);
 }
 
-.site-nav a[aria-current='page'] {
+.site-nav a[aria-current='page'],
+.footer-nav a[aria-current='page'] {
   color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.35em;
 }
 
 .site-nav a:hover,
@@ -250,10 +261,24 @@ main {
   max-width: 40rem;
 }
 
+/* Above phone width the column ends before the chat button, so the button never sits on a line of text. */
+@media (min-width: 721px) {
+  .about {
+    max-width: min(40rem, 100% - (var(--chat-clear) - var(--gutter)));
+  }
+}
+
+.about p,
+.about dd,
+.entry-short {
+  text-wrap: pretty;
+}
+
 .about h2 {
   margin: 2.75rem 0 1rem;
   font-size: clamp(1.3rem, 1rem + 0.9vw, 1.7rem);
   line-height: 1.15;
+  text-wrap: balance;
 }
 
 .tech {
@@ -307,7 +332,10 @@ main {
 .entry summary::after {
   content: '';
   grid-area: 1 / 1;
-  align-self: center;
+  /* Centred on the label's first line, also when the label wraps. */
+  align-self: start;
+  margin-top: calc(0.75em - 1px);
+  margin-top: calc(0.5lh - 1px);
   width: 0.7rem;
   height: 2px;
   background: currentColor;
@@ -330,7 +358,7 @@ main {
 }
 
 .entry-meta {
-  margin-left: 0.6em;
+  margin-left: 0.35em;
   color: var(--ink-2);
   font-weight: 400;
   font-variation-settings: 'wdth' 100;
@@ -373,6 +401,19 @@ main {
 .entries-note {
   margin: -0.4rem 0 1.25rem;
   color: var(--ink-2);
+}
+
+/* Where to go next: the same rows as on the contact page, at the size of this page's headings. */
+.about .links {
+  margin-top: 2.75rem;
+}
+
+.about .links li + li {
+  margin-top: 0.9rem;
+}
+
+.about .links .t {
+  font-size: clamp(1.3rem, 1rem + 0.9vw, 1.7rem);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -492,10 +533,6 @@ main {
   text-decoration: none;
 }
 
-.footer-nav a[aria-current='page'] {
-  color: var(--ink);
-}
-
 @media (max-width: 720px) {
   .site-footer {
     grid-template-columns: 1fr;
@@ -508,6 +545,10 @@ main {
   /* The chat button covers the bottom right corner: the links wrap before they reach it. */
   .footer-nav {
     padding-right: 4.5rem;
+  }
+  .footer-nav a {
+    padding-block: 0.7rem;
+    margin-block: -0.7rem;
   }
 }
 

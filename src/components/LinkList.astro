@@ -8,7 +8,7 @@ interface Item {
 
 interface Props {
   items: Item[];
-  label: string;
+  label?: string;
 }
 
 const { items, label } = Astro.props;
