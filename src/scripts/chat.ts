@@ -58,12 +58,44 @@ export function mount(root: HTMLElement) {
     return p;
   };
 
+  // A line from the site, not an answer: a question that did not get through. It leaves with the next question.
+  let notice: HTMLElement | null = null;
+  const note = (content: string) => {
+    notice?.remove();
+    notice = document.createElement('p');
+    notice.className = 'msg notice';
+    notice.textContent = content;
+    log.append(notice);
+    scroll();
+  };
+
   // Phones: the sheet covers exactly the visible area, so the message field sits on top of the on-screen keyboard.
   const fit = () => {
     const fitted = open && sheet.matches && view;
     if (fitted && Math.abs(view.scale - 1) > 0.01) return;
     panel.style.height = fitted ? `${view.height}px` : '';
     panel.style.top = fitted ? `${view.offsetTop}px` : '';
+  };
+
+  // Phones: the button leaves the text alone while the reader scrolls down, and comes back on the way up
+  // and at the end of the page, where the footer keeps its corner free.
+  let lastY = scrollY;
+  const away = (next: boolean) => root.classList.toggle('is-away', next);
+  const follow = () => {
+    const y = scrollY;
+    if (!sheet.matches || open) {
+      away(false);
+    } else if (innerHeight + y >= document.documentElement.scrollHeight - 24) {
+      away(false);
+    } else if (y > lastY + 8) {
+      away(true);
+    } else if (y < lastY - 8) {
+      away(false);
+    } else {
+      // Too small a move to mean a direction: keep measuring from where the last one ended.
+      return;
+    }
+    lastY = y;
   };
 
   // Phones: the page under the sheet is taken out of the layout (Chat.astro); closing puts it back where it was.
@@ -75,7 +107,11 @@ export function mount(root: HTMLElement) {
     covered = next;
     if (covered) pageY = scrollY;
     document.documentElement.classList.toggle('chat-open', covered);
-    if (!covered) scrollTo(0, pageY);
+    if (!covered) {
+      scrollTo(0, pageY);
+      // Coming back to where the reader was is not scrolling down.
+      lastY = scrollY;
+    }
   };
 
   const setOpen = (next: boolean) => {
@@ -83,6 +119,7 @@ export function mount(root: HTMLElement) {
     panel.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
     root.classList.toggle('is-open', open);
+    away(false);
     cover();
     save();
     fit();
@@ -100,12 +137,21 @@ export function mount(root: HTMLElement) {
 
   const ask = async (content: string) => {
     messages.push({ role: 'user', content });
-    bubble('user', content);
+    const asked = bubble('user', content);
     save();
     setBusy(true);
     const reply = bubble('assistant');
     reply.classList.add('pending');
     const node = reply.lastChild as Text;
+    // The question goes back into the field, so asking again is one key press.
+    const fail = (message: string) => {
+      messages.pop();
+      save();
+      asked.remove();
+      reply.remove();
+      note(message);
+      input.value = content;
+    };
     try {
       const res = await fetch('/api/chat', {
         method: 'POST',
@@ -113,9 +159,7 @@ export function mount(root: HTMLElement) {
         body: JSON.stringify({ lang, messages }),
       });
       if (!res.ok || !res.body) {
-        node.data = res.status === 429 ? text.limit : text.error;
-        messages.pop();
-        save();
+        fail(res.status === 429 ? text.limit : text.error);
         return;
       }
       const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
@@ -128,15 +172,12 @@ export function mount(root: HTMLElement) {
       }
       if (node.data) {
         messages.push({ role: 'assistant', content: node.data });
+        save();
       } else {
-        node.data = text.error;
-        messages.pop();
+        fail(text.error);
       }
-      save();
     } catch {
-      node.data = text.error;
-      messages.pop();
-      save();
+      fail(text.error);
     } finally {
       reply.classList.remove('pending');
       setBusy(false);
@@ -156,7 +197,11 @@ export function mount(root: HTMLElement) {
   sheet.addEventListener('change', () => {
     cover();
     fit();
+    follow();
   });
+  addEventListener('scroll', follow, { passive: true });
+  // Reached with the keyboard while it is away, the button comes back.
+  toggle.addEventListener('focus', () => away(false));
 
   toggle.addEventListener('click', () => setOpen(!open));
   close.addEventListener('click', () => {
@@ -179,6 +224,8 @@ export function mount(root: HTMLElement) {
     e.preventDefault();
     const content = input.value.trim().slice(0, Number(input.maxLength) || 1000);
     if (!content || input.disabled) return;
+    notice?.remove();
+    notice = null;
     input.value = '';
     void ask(content);
   });
