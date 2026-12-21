@@ -5,6 +5,8 @@ import appGenerator from '../assets/projects/app-generator.webp';
 import fahrplanUlm from '../assets/projects/fahrplan-ulm.webp';
 
 export interface Project {
+  /** The section's address on the page (/projects#fahrplan-ulm): keep it when the name changes. */
+  id: string;
   name: Record<Lang, string>;
   description: Record<Lang, string>;
   year: string;
@@ -18,6 +20,7 @@ export interface Project {
 // Newest first. A new project is one entry here plus one image in src/assets/projects.
 export const projects: Project[] = [
   {
+    id: 'ai-summarized',
     name: { en: 'AI, summarized', de: 'AI, summarized' },
     description: {
       en: 'Web application with a daily overview of the latest AI news. Every morning a scheduled job runs and reads 49 sources. During the run, an LLM summarizes each story and rates its impact. The site shows a briefing for each day and a summary of every story, plus an archive and a summary of the whole week. A search finds stories by keyword or, using vector embeddings, by meaning.',
@@ -34,6 +37,7 @@ export const projects: Project[] = [
     },
   },
   {
+    id: 'fahrplan-ulm',
     name: { en: 'Fahrplan Ulm', de: 'Fahrplan Ulm' },
     description: {
       en: 'Web application in German for the bus and tram timetables of Ulm and Neu-Ulm, built for the phone. Journeys can be planned with a form or with a single typed or spoken sentence, which an AI model turns into a search request. It also shows live departures for every stop, every bus and tram on a live map with its delay, and current service alerts.',
@@ -50,6 +54,7 @@ export const projects: Project[] = [
     },
   },
   {
+    id: 'app-generator',
     name: { en: 'App Generator', de: 'App-Generator' },
     description: {
       en: 'Web application that turns a plain-language description into a working web app within a few minutes and delivers it as a link. An AI agent writes the code in an isolated container, then deterministic checks verify every file before the result is published automatically on its own page.',

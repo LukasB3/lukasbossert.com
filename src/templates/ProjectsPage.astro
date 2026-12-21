@@ -1,7 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { ui, type Lang } from '../i18n';
+import Rail from '../components/Rail.astro';
+import { routes, ui, type Lang } from '../i18n';
 import { projects } from '../data/projects';
 
 interface Props {
@@ -10,15 +11,21 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = ui[lang];
+// The rail: one station per project, then the pages a reader goes to from here.
+const stations = projects.map((p) => ({ label: p.name[lang], href: `#${p.id}` }));
+const ends = (['about', 'contact'] as const).map((k) => ({ label: t.nav[k], href: routes[k][lang] }));
 ---
 
 <Base lang={lang} page="projects">
   <article class="page">
-    <h1 class="page-title">{t.projects.title}</h1>
+    <header class="page-head">
+      <h1 class="page-title">{t.projects.title}</h1>
+      {projects.length > 0 && <Rail lang={lang} stations={stations} ends={ends} />}
+    </header>
     <div class="page-body projects">
       {projects.length === 0 && <p>{t.projects.soon}</p>}
       {projects.map((p) => (
-        <section class="project">
+        <section class="project" id={p.id}>
           <a class="project-shot" href={p.url} target="_blank" rel="noopener" tabindex="-1">
             <Image src={p.image} alt={p.imageAlt[lang]} widths={[640, 960, 1280, 2000]} sizes="(min-width: 900px) 55vw, 92vw" />
           </a>

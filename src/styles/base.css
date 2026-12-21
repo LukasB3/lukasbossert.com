@@ -248,8 +248,17 @@ main {
 }
 
 .page-body {
-  max-width: 34rem;
+  --measure: 34rem;
+  max-width: var(--measure);
   padding-top: 0.6em;
+}
+
+/* Above phone width the long pages end before the chat button, so the button never sits on a line of text or a screenshot. */
+@media (min-width: 721px) {
+  .about,
+  .projects {
+    max-width: min(var(--measure), 100% - (var(--chat-clear) - var(--gutter)));
+  }
 }
 
 .page-body > p:first-child {
@@ -450,14 +459,7 @@ main {
 /* About */
 
 .about {
-  max-width: 40rem;
-}
-
-/* Above phone width the column ends before the chat button, so the button never sits on a line of text. */
-@media (min-width: 721px) {
-  .about {
-    max-width: min(40rem, 100% - (var(--chat-clear) - var(--gutter)));
-  }
+  --measure: 40rem;
 }
 
 .about p,
@@ -645,7 +647,7 @@ main {
 /* Projects */
 
 .projects {
-  max-width: 54rem;
+  --measure: 54rem;
 }
 
 .project + .project {
