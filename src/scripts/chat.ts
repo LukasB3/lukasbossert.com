@@ -77,27 +77,6 @@ export function mount(root: HTMLElement) {
     panel.style.top = fitted ? `${view.offsetTop}px` : '';
   };
 
-  // Phones: the button leaves the text alone while the reader scrolls down, and comes back on the way up
-  // and at the end of the page, where the footer keeps its corner free.
-  let lastY = scrollY;
-  const away = (next: boolean) => root.classList.toggle('is-away', next);
-  const follow = () => {
-    const y = scrollY;
-    if (!sheet.matches || open) {
-      away(false);
-    } else if (innerHeight + y >= document.documentElement.scrollHeight - 24) {
-      away(false);
-    } else if (y > lastY + 8) {
-      away(true);
-    } else if (y < lastY - 8) {
-      away(false);
-    } else {
-      // Too small a move to mean a direction: keep measuring from where the last one ended.
-      return;
-    }
-    lastY = y;
-  };
-
   // Phones: the page under the sheet is taken out of the layout (Chat.astro); closing puts it back where it was.
   let covered = false;
   let pageY = 0;
@@ -107,11 +86,7 @@ export function mount(root: HTMLElement) {
     covered = next;
     if (covered) pageY = scrollY;
     document.documentElement.classList.toggle('chat-open', covered);
-    if (!covered) {
-      scrollTo(0, pageY);
-      // Coming back to where the reader was is not scrolling down.
-      lastY = scrollY;
-    }
+    if (!covered) scrollTo(0, pageY);
   };
 
   const setOpen = (next: boolean) => {
@@ -119,7 +94,6 @@ export function mount(root: HTMLElement) {
     panel.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
     root.classList.toggle('is-open', open);
-    away(false);
     cover();
     save();
     fit();
@@ -197,11 +171,7 @@ export function mount(root: HTMLElement) {
   sheet.addEventListener('change', () => {
     cover();
     fit();
-    follow();
   });
-  addEventListener('scroll', follow, { passive: true });
-  // Reached with the keyboard while it is away, the button comes back.
-  toggle.addEventListener('focus', () => away(false));
 
   toggle.addEventListener('click', () => setOpen(!open));
   close.addEventListener('click', () => {
