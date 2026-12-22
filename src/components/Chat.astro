@@ -272,25 +272,6 @@ const privacyHref = `${routes.privacy[lang]}#chat`;
       bottom: 1rem;
     }
 
-    /* While the reader scrolls down, the button gives the text its full width (chat.ts). It stays in the tab order. */
-    .chat-toggle {
-      transition:
-        background 120ms,
-        color 120ms,
-        border-color 120ms,
-        transform 260ms cubic-bezier(0.2, 0, 0, 1),
-        opacity 200ms;
-    }
-
-    .chat.is-away {
-      pointer-events: none;
-    }
-
-    .is-away .chat-toggle {
-      transform: translateY(calc(100% + 1.5rem));
-      opacity: 0;
-    }
-
     /* Phones: the chat is a full-screen sheet. chat.ts sizes it to the visible area, so it ends on top of the keyboard. */
     .chat-panel {
       position: fixed;
