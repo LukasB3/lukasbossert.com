@@ -1,0 +1,33 @@
+---
+import Clips from './Clips.astro';
+import Cot from './Cot.astro';
+import type { Lang } from '../i18n';
+import type { Block, Inline, Paragraph } from '../data/text';
+
+interface Props {
+  lang: Lang;
+  body: Block[];
+  /** Links lead to other sites and open in a new tab. */
+  external?: boolean;
+}
+
+const { lang, body, external = false } = Astro.props;
+
+type Part = { text: string; href?: string; cot?: string };
+const parts = (paragraph: Paragraph): Part[] =>
+  (typeof paragraph === 'string' ? [paragraph] : paragraph).map((part: Inline) => (typeof part === 'string' ? { text: part } : part));
+const link = external ? { target: '_blank', rel: 'noopener' } : {};
+
+const blocks = body.map((block) => {
+  if (typeof block === 'string' || Array.isArray(block)) return { type: 'p' as const, parts: parts(block) };
+  if ('clips' in block) return { type: 'clips' as const, ids: block.clips };
+  if ('fork' in block) return { type: 'fork' as const, items: block.fork.map(parts) };
+  return { type: 'list' as const, items: block.list.map(parts) };
+});
+---
+
+{blocks.map((block) => {
+  if (block.type === 'clips') return <Clips lang={lang} ids={block.ids} />;
+  if (block.type === 'p') return <p>{block.parts.map((part) => (part.cot ? <Cot lang={lang} id={part.cot} text={part.text} /> : part.href ? <a href={part.href} {...link}>{part.text}</a> : part.text))}</p>;
+  return <ul class:list={{ fork: block.type === 'fork' }}>{block.items.map((item) => <li>{item.map((part) => (part.href ? <a href={part.href} {...link}>{part.text}</a> : part.text))}</li>)}</ul>;
+})}
