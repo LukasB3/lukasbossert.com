@@ -213,9 +213,7 @@ const de: Note = {
       href: src.adolescence,
       body: [
         [
-          'Der Titel dieses Essays beschreibt den aktuellen Zustand im Bereich künstlicher Intelligenz meiner Meinung nach ziemlich gut. Innerhalb von 4 Jahren sind wir von ChatGPT, einem reinen Chatbot mit sehr begrenzten Fähigkeiten, zu Modellen gelangt, die unglaublich leistungsfähig sind und über lange Zeit unbeaufsichtigt komplexe Aufgaben lösen können. Stand Dezember 2026 ist ',
-          to('keine Verlangsamung in Sicht', 'accelerationFindings'),
-          ', das Tempo ',
+          'Der Titel dieses Essays beschreibt den aktuellen Zustand im Bereich künstlicher Intelligenz meiner Meinung nach ziemlich gut. Innerhalb von 4 Jahren sind wir von ChatGPT, einem reinen Chatbot mit sehr begrenzten Fähigkeiten, zu Modellen gelangt, die unglaublich leistungsfähig sind und über lange Zeit unbeaufsichtigt komplexe Aufgaben lösen können. Stand Dezember 2026 ist keine Verlangsamung in Sicht, das Tempo ',
           peek('nimmt eher noch zu', 'pace'),
           '.',
         ],
@@ -405,9 +403,7 @@ const en: Note = {
       href: src.adolescence,
       body: [
         [
-          'In my opinion, the title of this essay describes the current state of artificial intelligence rather well. Within 4 years, we have gone from ChatGPT, a pure chatbot with very limited abilities, to models that are incredibly capable and can solve complex tasks unsupervised over long periods of time. As of December 2026, there is ',
-          to('no slowdown in sight', 'accelerationFindings'),
-          '; if anything, the pace ',
+          'In my opinion, the title of this essay describes the current state of artificial intelligence rather well. Within 4 years, we have gone from ChatGPT, a pure chatbot with very limited abilities, to models that are incredibly capable and can solve complex tasks unsupervised over long periods of time. As of December 2026, there is no slowdown in sight; if anything, the pace ',
           peek('is still picking up', 'pace'),
           '.',
         ],
