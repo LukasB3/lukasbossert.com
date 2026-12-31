@@ -269,7 +269,7 @@ const de: Note = {
     },
     {
       id: 'risks',
-      heading: 'Von Systemen zu Risiken',
+      heading: 'Risiken',
       body: [],
       sub: [
         {
@@ -351,7 +351,7 @@ const de: Note = {
     },
     {
       id: 'rules',
-      heading: 'Von Risiken zu Regeln',
+      heading: 'Gemeinsam bremsen',
       body: [
         [
           'Der Sinn dieses Textes soll nicht sein, Untergangsstimmung zu verbreiten. Einen genau so langen Text könnte man über die möglichen, ',
@@ -373,8 +373,8 @@ const de: Note = {
         ],
         [
           'Es braucht daher staatliche Regulierung und internationale Absprachen. Leider sind politische Institutionen langsam und aktuell nicht ausreichend, um mit dem rasanten Fortschritt im Bereich KI mitzuhalten. Man sollte ein breiteres Verständnis in der Gesellschaft für die potenziellen Auswirkungen von KI schaffen, damit dieses Thema mehr in die Öffentlichkeit rückt und mit mehr Dringlichkeit behandelt wird. ',
-          to('Der G20-Gipfel', 'g20'),
-          ' geht dabei in die richtige Richtung.',
+          to('Beim G20-Gipfel', 'g20'),
+          ' wurde über KI geredet, auf verbindliche Regeln konnte man sich aber noch nicht einigen.',
         ],
       ],
     },
@@ -383,7 +383,7 @@ const de: Note = {
       heading: 'Ein Test für uns als Menschheit',
       body: [
         [
-          'Der Gedanke dieses Textes war es, sich die Auswirkungen einer weiter so schnell fortschreitenden Entwicklung ohne Verlangsamung und mehr Fokus auf Sicherheit klarzumachen, sowie die Folgen, die das für uns als Gesellschaft haben könnte. Wir befinden uns wahrscheinlich ',
+          'Der Gedanke dieses Textes war es, sich die Auswirkungen einer weiter so schnell fortschreitenden Entwicklung ohne Verlangsamung und mehr Fokus auf Sicherheit klarzumachen, sowie der Folgen, die das für uns als Gesellschaft haben könnte. Wir befinden uns wahrscheinlich ',
           to('am Beginn der Singularität', 'singularity'),
           ', bei der maschinelle Intelligenz ',
           to('durch rekursive Selbstverbesserung exponentiell besser', 'intelligenceExplosion'),
@@ -461,7 +461,7 @@ const en: Note = {
     },
     {
       id: 'risks',
-      heading: 'From systems to risks',
+      heading: 'Risks',
       body: [],
       sub: [
         {
@@ -543,7 +543,7 @@ const en: Note = {
     },
     {
       id: 'rules',
-      heading: 'From risks to rules',
+      heading: 'Slowing down together',
       body: [
         [
           'The point of this text is not to spread a sense of doom. One could write an equally long text about the possible, ',
@@ -565,8 +565,8 @@ const en: Note = {
         ],
         [
           'What we need, therefore, is government regulation and international agreements. Unfortunately, political institutions are slow and currently not sufficient to keep up with the rapid progress in AI. We should create a broader understanding in society of the potential effects of AI, so that this topic moves further into the public eye and is treated with more urgency. ',
-          to('The G20 summit', 'g20'),
-          ' is a step in the right direction.',
+          to('At the G20 summit', 'g20'),
+          ', AI was discussed, but it was not yet possible to agree on binding rules.',
         ],
       ],
     },
