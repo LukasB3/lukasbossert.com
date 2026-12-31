@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import { ui, type Lang } from '../i18n';
+import Rail from '../components/Rail.astro';
+import RichText from '../components/RichText.astro';
+import { routes, ui, type Lang } from '../i18n';
+import { notes, type NoteSection } from '../data/notes';
 
 interface Props {
   lang: Lang;
@@ -8,13 +11,32 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = ui[lang];
+const note = notes[lang];
+// The rail: one station per section, the risks with their own under them, then the other three sections of the site.
+const station = (s: NoteSection) => ({ label: s.heading, href: `#${s.id}`, sub: s.sub?.map((x) => ({ label: x.heading, href: `#${x.id}` })) });
+const ends = (['about', 'projects', 'contact'] as const).map((k) => ({ label: t.nav[k], href: routes[k][lang] }));
 ---
 
 <Base lang={lang} page="notes">
   <article class="page">
-    <h1 class="page-title">{t.notes.title}</h1>
-    <div class="page-body">
-      <p>{t.notes.soon}</p>
+    <header class="page-head">
+      <h1 class="page-title">{t.notes.title}</h1>
+      <Rail lang={lang} stations={note.sections.map(station)} ends={ends} />
+    </header>
+    <div class="page-body notes">
+      {note.sections.map((s) => (
+        <section id={s.id}>
+          <h2>{s.href ? <a href={s.href} target="_blank" rel="noopener">{s.heading}</a> : s.heading}</h2>
+          <RichText lang={lang} body={s.body} external />
+          {s.sub?.map((x) => (
+            <section id={x.id}>
+              <h3>{x.heading}</h3>
+              <RichText lang={lang} body={x.body} external />
+            </section>
+          ))}
+        </section>
+      ))}
+      <p class="footnote">{note.footnote}</p>
     </div>
   </article>
 </Base>

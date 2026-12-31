@@ -1,0 +1,36 @@
+---
+import { ui, type Lang } from '../i18n';
+import { clips, type Clip } from '../data/notes';
+
+interface Props {
+  lang: Lang;
+  ids: string[];
+}
+
+const { lang, ids } = Astro.props;
+const t = ui[lang].notes;
+
+// Every file of a clip under its hashed address: /_astro/ is cached for good.
+const files = import.meta.glob<string>('../assets/notes/*.{mp4,webp,vtt}', { eager: true, query: '?url', import: 'default' });
+const file = (name: string) => {
+  const url = files[`../assets/notes/${name}`];
+  if (!url) throw new Error(`Missing clip file: ${name}`);
+  return url;
+};
+
+const items = ids.map((id) => ({ id, ...(clips[id as keyof typeof clips] as Clip) }));
+const languages = { en: 'English', de: 'Deutsch' };
+---
+
+<div class="clips">
+  {items.map((clip) => (
+    <figure class={`clip ${clip.id}`}>
+      {/* Until the reader presses play, only the picture and the subtitles (1 to 2 KB) are loaded. */}
+      <video controls playsinline preload="none" width={clip.width} height={clip.height} poster={file(`${clip.id}.webp`)} aria-label={`${clip.caption[lang]}, ${clip.start}`}>
+        <source src={file(`${clip.id}.mp4`)} type="video/mp4" />
+        {(['de', 'en'] as const).map((l) => <track kind="subtitles" src={file(`${clip.id}.${l}.vtt`)} srclang={l} label={languages[l]} default={l === lang} />)}
+      </video>
+      <figcaption>{clip.caption[lang]}, <a href={clip.href} target="_blank" rel="noopener">{t.clipSource} {clip.start}</a></figcaption>
+    </figure>
+  ))}
+</div>

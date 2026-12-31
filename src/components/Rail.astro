@@ -6,10 +6,15 @@ interface Stop {
   href: string;
 }
 
+interface Station extends Stop {
+  /** The parts of this section, as smaller stations under it. */
+  sub?: Stop[];
+}
+
 interface Props {
   lang: Lang;
   /** The sections of this page, in reading order. */
-  stations: Stop[];
+  stations: Station[];
   /** The pages a reader goes to from here. */
   ends?: Stop[];
 }
@@ -20,7 +25,12 @@ const t = ui[lang].rail;
 
 <nav class="rail" aria-label={t.label} data-rail>
   <ol class="rail-stations">
-    {stations.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+    {stations.map((s) => (
+      <li>
+        <a href={s.href}>{s.label}</a>
+        {s.sub && <ol class="rail-sub">{s.sub.map((x) => <li><a href={x.href}>{x.label}</a></li>)}</ol>}
+      </li>
+    ))}
   </ol>
   {ends.length > 0 && (
     <ul class="rail-ends" aria-label={t.next}>

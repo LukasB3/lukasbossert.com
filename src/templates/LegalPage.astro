@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import RichText from '../components/RichText.astro';
 import { ui, type Lang } from '../i18n';
-import { legal, type Block, type Paragraph } from '../data/legal';
+import { legal } from '../data/legal';
 
 interface Props {
   lang: Lang;
@@ -11,25 +12,16 @@ interface Props {
 const { lang, page } = Astro.props;
 const t = ui[lang];
 const doc = legal[lang][page];
-
-const isList = (block: Block): block is { list: Paragraph[] } => typeof block === 'object' && !Array.isArray(block);
-const parts = (paragraph: Paragraph) => (typeof paragraph === 'string' ? [paragraph] : paragraph);
 ---
 
 <Base lang={lang} page={page}>
   <article class="page">
     <h1 class="page-title">{t.titles[page]}</h1>
-    <div class="page-body">
+    <div class="page-body legal">
       {doc.sections.map((section) => (
         <>
           <h2 id={section.id}>{section.heading}</h2>
-          {section.body.map((block) =>
-            isList(block) ? (
-              <ul>{block.list.map((item) => <li>{parts(item).map((part) => (typeof part === 'string' ? part : <a href={part.href}>{part.text}</a>))}</li>)}</ul>
-            ) : (
-              <p>{parts(block).map((part) => (typeof part === 'string' ? part : <a href={part.href}>{part.text}</a>))}</p>
-            ),
-          )}
+          <RichText lang={lang} body={section.body} />
         </>
       ))}
       <p class="updated">{doc.updated}</p>
@@ -50,17 +42,17 @@ const parts = (paragraph: Paragraph) => (typeof paragraph === 'string' ? [paragr
     margin-top: 0;
   }
 
-  /* An address keeps its lines. */
-  p {
+  /* An address keeps its lines. The text comes from RichText.astro, so these rules reach into it. */
+  .legal :global(p) {
     white-space: pre-line;
   }
 
-  ul {
+  .legal :global(ul) {
     margin: 0 0 1em;
     padding-left: 1.2em;
   }
 
-  li {
+  .legal :global(li) {
     margin-bottom: 0.4em;
   }
 
