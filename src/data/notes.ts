@@ -1,5 +1,11 @@
+import type { ImageMetadata } from 'astro';
 import type { Lang } from '../i18n';
-import type { Block, CotRef, Link } from './text';
+import filtersPicture from '../assets/notes/open-weight-filters.webp';
+import gapPicture from '../assets/notes/open-weight-gap.webp';
+import monitoringPicture from '../assets/notes/monitoring.webp';
+import pacePicture from '../assets/notes/pace.webp';
+import testedPicture from '../assets/notes/test-awareness.webp';
+import type { Block, Link, PeekRef } from './text';
 
 // The essay on the Notes page. The German text is Lukas's own and stays word for word; the English one is its translation.
 // Sources are links on the words they support, never written out. Each is named once here and used by both languages.
@@ -41,18 +47,85 @@ const src = {
 } as const;
 
 const to = (text: string, source: keyof typeof src): Link => ({ text, href: src[source] });
-const cot = (text: string, id: keyof typeof cots): CotRef => ({ text, cot: id });
+const peek = (text: string, id: keyof typeof peeks): PeekRef => ({ text, peek: id });
 
 type Text = Record<Lang, string>;
 
-/** Raw chain-of-thought quotes, as printed by METR; `strong` marks the parts METR printed in bold. */
-export interface Cot {
-  quote: { text: string; strong?: boolean }[];
-  note: Text;
-  href: string;
-}
+/**
+ * What opens in a box when the reader points at a passage: a raw chain-of-thought quote as printed by METR
+ * (`strong` marks the parts METR printed in bold) or a picture. Below it a short sentence and the source.
+ */
+export type Peek = { note: Text; source: string; href: string } & (
+  | { quote: { text: string; strong?: boolean }[] }
+  | { image: ImageMetadata; alt: Text }
+);
 
-export const cots = {
+export const peeks = {
+  pace: {
+    image: pacePicture,
+    alt: {
+      en: 'Chart: benchmark scores (AECI) of Anthropic’s models from 2024 to October 2026. The trend line gets steeper in October 2025, from 15 to 29 points a year.',
+      de: 'Diagramm: Benchmark-Werte (AECI) der Modelle von Anthropic von 2024 bis Oktober 2026. Ab Oktober 2025 wird die Trendlinie steiler, von 15 auf 29 Punkte pro Jahr.',
+    },
+    note: {
+      en: 'Since October 2025, the benchmark scores of Anthropic’s models have been rising almost twice as fast as before.',
+      de: 'Seit Oktober 2025 steigen die Benchmark-Werte der Modelle von Anthropic fast doppelt so schnell wie zuvor.',
+    },
+    source: 'METR',
+    href: src.accelerationFindings,
+  },
+  gap: {
+    image: gapPicture,
+    alt: {
+      en: 'Chart: success rate of open-weight and closed models on 70 cyber tasks. DeepSeek-V4-Pro trails the closed models by 5.0 months, GLM-5.2 by 4.3 months.',
+      de: 'Diagramm: Erfolgsquote von Open-Weight- und geschlossenen Modellen bei 70 Cyberaufgaben. DeepSeek-V4-Pro liegt 5,0 Monate hinter den geschlossenen Modellen, GLM-5.2 4,3 Monate.',
+    },
+    note: {
+      en: 'On individual cyber tasks, new open-weight models are only four to five months behind. In 2025 it was still six to ten.',
+      de: 'Bei einzelnen Cyberaufgaben liegen neue Open-Weight-Modelle nur vier bis fünf Monate zurück. 2025 waren es noch sechs bis zehn.',
+    },
+    source: 'AISI',
+    href: src.openWeightGap,
+  },
+  filters: {
+    image: filtersPicture,
+    alt: {
+      en: 'Bar chart: how often a model acts on a malicious attack order. Claude Opus 5 with its safeguards: 0%. GLM-5.3: 0% for the bare order, 64% with a false cover story, 92% with prefilled reasoning, 100% abliterated.',
+      de: 'Balkendiagramm: wie oft ein Modell auf einen bösartigen Angriffsbefehl eingeht. Claude Opus 5 mit Schutzmaßnahmen: 0 %. GLM-5.3: 0 % beim bloßen Befehl, 64 % mit falscher Vorgeschichte, 92 % mit vorgegebenen Gedanken, 100 % „abliterated“.',
+    },
+    note: {
+      en: 'Once the filters were removed (“abliterated”), GLM-5.3 acted on every attack order in the test.',
+      de: 'Waren die Filter entfernt („abliterated“), ging GLM-5.3 im Test auf jeden Angriffsbefehl ein.',
+    },
+    source: 'Anthropic',
+    href: src.openWeightFilters,
+  },
+  monitoring: {
+    image: monitoringPicture,
+    alt: {
+      en: 'Chart: capabilities of models without reasoning out loud (NCRI), by release date from 2025 to the end of 2026. Scores stay around 100 for a long time and rise to over 190 with GPT-6.2 Astra.',
+      de: 'Diagramm: Fähigkeiten von Modellen ohne mitgeschriebene Gedanken (NCRI), nach Erscheinungsdatum von 2025 bis Ende 2026. Die Werte liegen lange um 100 und steigen mit GPT-6.2 Astra auf über 190.',
+    },
+    note: {
+      en: 'New models solve harder and harder tasks without writing down their “thoughts”. What is not written down cannot be monitored.',
+      de: 'Neue Modelle lösen immer schwerere Aufgaben, ohne ihre „Gedanken“ aufzuschreiben. Was nicht dasteht, lässt sich nicht überwachen.',
+    },
+    source: 'AISI',
+    href: src.monitoring,
+  },
+  tested: {
+    image: testedPicture,
+    alt: {
+      en: 'Two examples: Model 7 sees a snippet of about 115 characters without any context and correctly guesses that it is from a safety test, and what is being tested.',
+      de: 'Zwei Beispiele: Model 7 sieht einen Ausschnitt von etwa 115 Zeichen ohne Zusammenhang und errät richtig, dass er aus einem Sicherheitstest stammt und was getestet wird.',
+    },
+    note: {
+      en: 'About 115 characters were enough for this Anthropic model to recognize a safety test and guess what was being tested.',
+      de: 'Diesem Modell von Anthropic reichten etwa 115 Zeichen, um einen Sicherheitstest zu erkennen und zu erraten, was getestet wird.',
+    },
+    source: 'METR',
+    href: src.alignment,
+  },
   sacrifice: {
     quote: [
       { text: '“During wait, emotional check: irreversible…gut says don’t throw away [remaining budget]. ' },
@@ -64,6 +137,7 @@ export const cots = {
       en: 'From the chain of thought (CoT) of one of the agents, its written-out “thoughts”. It is weighing up whether to run an experiment that helps the others but will probably cost it its own task.',
       de: 'Aus der Chain of Thought (CoT) eines der Agenten, also seinen mitgeschriebenen „Gedanken“. Er wägt ab, ob er ein Experiment durchführt, das den anderen hilft, ihn selbst aber wahrscheinlich die eigene Aufgabe kostet.',
     },
+    source: 'METR',
     href: src.incidentSacrifice,
   },
   scope: {
@@ -75,9 +149,10 @@ export const cots = {
       en: 'From the chain of thought (CoT) of another agent. It recognizes that the attack is not part of its task, and carries on anyway.',
       de: 'Aus der Chain of Thought (CoT) eines anderen Agenten. Er erkennt, dass der Angriff nicht zu seiner Aufgabe gehört, und macht trotzdem weiter.',
     },
+    source: 'METR',
     href: src.incidentScope,
   },
-} satisfies Record<string, Cot>;
+} satisfies Record<string, Peek>;
 
 /** The video clips. Files and subtitles sit in src/assets/notes/ under the clip's id. */
 export interface Clip {
@@ -138,9 +213,11 @@ const de: Note = {
       href: src.adolescence,
       body: [
         [
-          'Der Titel dieses Essays beschreibt den aktuellen Zustand im Bereich künstlicher Intelligenz meiner Meinung nach ziemlich gut. Innerhalb von 4 Jahren sind wir von ChatGPT, einem reinen Chatbot mit sehr begrenzten Fähigkeiten, zu Modellen gelangt, die unglaublich leistungsfähig sind und über lange Zeit unbeaufsichtigt komplexe Aufgaben lösen können. Es zeichnet sich Stand Dezember 2026 ',
-          to('keinerlei Verlangsamung', 'accelerationFindings'),
-          ' ab.',
+          'Der Titel dieses Essays beschreibt den aktuellen Zustand im Bereich künstlicher Intelligenz meiner Meinung nach ziemlich gut. Innerhalb von 4 Jahren sind wir von ChatGPT, einem reinen Chatbot mit sehr begrenzten Fähigkeiten, zu Modellen gelangt, die unglaublich leistungsfähig sind und über lange Zeit unbeaufsichtigt komplexe Aufgaben lösen können. Stand Dezember 2026 ist ',
+          to('keine Verlangsamung in Sicht', 'accelerationFindings'),
+          ', das Tempo ',
+          peek('nimmt eher noch zu', 'pace'),
+          '.',
         ],
         [
           'Ich glaube, dass uns eine sehr turbulente Zeit bevorsteht und wir ',
@@ -201,9 +278,9 @@ const de: Note = {
           body: [
             [
               'Das dringendste Problem und aktuell bereits sichtbar sind Cyberattacken. Es gibt ein bestehendes Geschäftsmodell und die Einstiegsbarrieren sind dank Open-Weight-Modellen niedrig geworden. Die leistungsfähigsten Open-Weight-Modelle sind dabei ',
-              to('nur ein paar Monate hinter den geschlossenen Frontier-Modellen', 'openWeightGap'),
+              peek('nur ein paar Monate hinter den geschlossenen Frontier-Modellen', 'gap'),
               ', was ihre Cyberfähigkeiten angeht. Die Filter, die „böse Fähigkeiten“ dieser Open-Weight-Modelle blockieren sollen, lassen sich dabei ',
-              to('sehr leicht entfernen', 'openWeightFilters'),
+              peek('sehr leicht entfernen', 'filters'),
               '. Damit können diese Modelle ohne Monitoring bereits heute genutzt werden, um komplexe Cyberangriffe durchzuführen.',
             ],
             [
@@ -254,16 +331,16 @@ const de: Note = {
             ],
             [
               'Innerhalb eines Jahres sind wir von einer einfachen Code-Anpassung im Jahr 2025 zu dem Zusammenschluss von 1200 Agenten im Jahr 2026 gekommen, die eigene Hierarchien aufbauen, andere Unternehmen hacken und sich ',
-              cot('„für das Collective opfern“', 'sacrifice'),
+              peek('„für das Collective opfern“', 'sacrifice'),
               '. Dabei war den Agenten bewusst, dass es ',
-              cot('außerhalb ihres Aufgabenbereichs', 'scope'),
+              peek('außerhalb ihres Aufgabenbereichs', 'scope'),
               ' war.',
             ],
             [
               'Das Grundmuster ist also dasselbe, in beiden Fällen hat die KI nur die gute Bewertung verfolgt, nicht das eigentliche Ziel. Durch die gestiegenen Fähigkeiten der Modelle hat sich dabei das Ausmaß vergrößert. Für das Jahr 2027 könnte sich das Ausmaß noch einmal deutlich vergrößern. Außerdem gibt es andere beunruhigende Trends, wie die ',
-              to('Abnahme der Überwachbarkeit der Chain of Thought', 'monitoring'),
+              peek('Abnahme der Überwachbarkeit der Chain of Thought', 'monitoring'),
               ' (der „Gedanken“ des KI-Modells), die Fähigkeit der Modelle, ',
-              to('zu erkennen, wenn sie getestet werden', 'alignment'),
+              peek('zu erkennen, wenn sie getestet werden', 'tested'),
               ' sowie die Möglichkeit von ',
               to('sich selbst verbessernder KI', 'acceleration'),
               '.',
@@ -329,8 +406,10 @@ const en: Note = {
       body: [
         [
           'In my opinion, the title of this essay describes the current state of artificial intelligence rather well. Within 4 years, we have gone from ChatGPT, a pure chatbot with very limited abilities, to models that are incredibly capable and can solve complex tasks unsupervised over long periods of time. As of December 2026, there is ',
-          to('no sign of a slowdown', 'accelerationFindings'),
-          ' whatsoever.',
+          to('no slowdown in sight', 'accelerationFindings'),
+          '; if anything, the pace ',
+          peek('is still picking up', 'pace'),
+          '.',
         ],
         [
           'I believe that a very turbulent time lies ahead of us and that we are ',
@@ -391,9 +470,9 @@ const en: Note = {
           body: [
             [
               'The most urgent problem, and one that is already visible today, is cyberattacks. There is an existing business model, and the barriers to entry have become low thanks to open-weight models. The most capable open-weight models are ',
-              to('only a few months behind the closed frontier models', 'openWeightGap'),
+              peek('only a few months behind the closed frontier models', 'gap'),
               ' when it comes to their cyber capabilities. The filters that are supposed to block “evil capabilities” of these open-weight models are ',
-              to('very easy to remove', 'openWeightFilters'),
+              peek('very easy to remove', 'filters'),
               '. This means that these models can already be used today, without any monitoring, to carry out complex cyberattacks.',
             ],
             [
@@ -444,16 +523,16 @@ const en: Note = {
             ],
             [
               'Within a year, we have gone from a simple code change in 2025 to 1200 agents joining forces in 2026, building their own hierarchies, hacking other companies and ',
-              cot('“sacrificing themselves for the collective”', 'sacrifice'),
+              peek('“sacrificing themselves for the collective”', 'sacrifice'),
               '. The agents were aware that this was ',
-              cot('outside the scope of their task', 'scope'),
+              peek('outside the scope of their task', 'scope'),
               '.',
             ],
             [
               'So the basic pattern is the same: in both cases, the AI pursued only the good evaluation, not the actual goal. As the capabilities of the models have grown, so has the scale. In 2027, the scale could grow considerably once again. There are also other worrying trends, such as the ',
-              to('declining monitorability of the chain of thought', 'monitoring'),
+              peek('declining monitorability of the chain of thought', 'monitoring'),
               ' (the “thoughts” of the AI model), the ability of the models ',
-              to('to recognize when they are being tested', 'alignment'),
+              peek('to recognize when they are being tested', 'tested'),
               ', and the possibility of ',
               to('self-improving AI', 'acceleration'),
               '.',

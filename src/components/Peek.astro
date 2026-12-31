@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import { ui, type Lang } from '../i18n';
+import { peeks, type Peek } from '../data/notes';
+
+interface Props {
+  lang: Lang;
+  id: string;
+  /** The passage in the text that opens the box. */
+  text: string;
+}
+
+const { lang, id, text } = Astro.props;
+const t = ui[lang].notes;
+const peek: Peek = peeks[id as keyof typeof peeks];
+const box = `peek-${id}`;
+---
+
+<span class="peek" data-peek><span class="peek-word" role="button" tabindex="0" aria-expanded="false" aria-controls={box}>{text}</span><span class="peek-box" id={box} role="group" aria-label={'quote' in peek ? t.cot : t.picture}>
+  {'quote' in peek ? (
+    <span class="cot" lang="en">
+      <svg class="cot-robot" viewBox="0 0 24 26" width="24" height="26" aria-hidden="true">
+        <path d="M12 1v5M4 6h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM8.5 12v2.5M15.5 12v2.5M8.5 19h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+      </svg>
+      <span class="cot-quote">{peek.quote.map((part) => (part.strong ? <b>{part.text}</b> : part.text))}</span>
+    </span>
+  ) : (
+    <a class="peek-picture" href={peek.image.src} target="_blank" rel="noopener"><Image src={peek.image} alt={peek.alt[lang]} widths={[700, peek.image.width]} sizes="(min-width: 760px) 42rem, 88vw" quality={90} /></a>
+  )}
+  <span class="peek-note">{peek.note[lang]} <a href={peek.href} target="_blank" rel="noopener">{t.source}: {peek.source}</a></span>
+</span></span>
+
+<script>
+  import { mount } from '../scripts/peek';
+  document.querySelectorAll<HTMLElement>('[data-peek]').forEach(mount);
+</script>

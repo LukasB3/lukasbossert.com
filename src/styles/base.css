@@ -801,6 +801,8 @@ main {
 /* The clips use the full width, the text keeps the line length of the About page. */
 .notes {
   --measure: 44rem;
+  /* A picture behind a passage (.peek-picture) takes this width. */
+  container-type: inline-size;
 }
 
 .notes p,
@@ -821,11 +823,6 @@ main {
 
 .notes section:first-child > h2 {
   margin-top: 0;
-}
-
-.notes section:first-child > h2 + p {
-  font-size: 1.3rem;
-  line-height: 1.45;
 }
 
 .notes h3 {
@@ -990,7 +987,7 @@ main {
   }
 }
 
-/* A passage with a quote behind it (Cot.astro, peek.ts). The box spans its paragraph. */
+/* A passage with a quote or a picture behind it (Peek.astro, peek.ts). The box spans its paragraph, with a picture the width of the clips. */
 .notes p:has(.peek) {
   position: relative;
 }
@@ -1009,7 +1006,8 @@ main {
 
 .peek-box {
   position: absolute;
-  left: 0;
+  /* Covers the start of a dashed underline on the lines below. */
+  left: -2px;
   right: 0;
   top: 100%;
   z-index: 3;
@@ -1035,8 +1033,14 @@ main {
   }
 }
 
+.peek-box:has(.peek-picture) {
+  right: auto;
+  width: calc(100cqi + 2px);
+}
+
 .cot,
-.cot-note {
+.peek-picture,
+.peek-note {
   display: block;
   padding: 1rem 1.1rem;
   border: 1.5px solid var(--ink);
@@ -1063,7 +1067,26 @@ main {
   line-height: 1.5;
 }
 
-.cot-note {
+.peek-picture {
+  border-bottom: 0;
+  /* The pictures are drawn on white. */
+  background: #fff;
+  cursor: zoom-in;
+}
+
+.peek-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 70svh;
+  object-fit: contain;
+}
+
+.peek-picture + .peek-note {
+  padding-top: 0.8rem;
+}
+
+.peek-note {
   padding-top: 0;
   border-top: 0;
   font-size: 0.9rem;
