@@ -62,7 +62,7 @@ export const ui = {
     meta: {
       home: 'Lukas Bossert, software engineer in Ulm, focused on reliable data pipelines and practical AI integration.',
       about: 'About Lukas Bossert: data engineering at Stadtwerke Ulm/Neu-Ulm, Intelligent Systems at Technische Hochschule Ulm, technologies, applications and theses.',
-      projects: 'Projects by Lukas Bossert, among them a live parking and transit map of Ulm.',
+      projects: 'Projects by Lukas Bossert: AI, summarized, Fahrplan Ulm and App Generator.',
       notes: 'Personal thoughts on AI by Lukas Bossert: from math to coding, from systems we no longer understand to the risks, and why we should talk about it now.',
       contact: 'Email, GitHub and LinkedIn for Lukas Bossert.',
       legal: 'Legal notice for lukasbossert.com.',
@@ -108,7 +108,7 @@ export const ui = {
     meta: {
       home: 'Lukas Bossert, Softwareentwickler in Ulm, mit Schwerpunkt auf zuverlässigen Datenpipelines und der praktischen Integration von KI.',
       about: 'Über Lukas Bossert: Data Engineering bei den Stadtwerken Ulm/Neu-Ulm, Intelligent Systems an der Technischen Hochschule Ulm, Technologien, Anwendungen und Abschlussarbeiten.',
-      projects: 'Projekte von Lukas Bossert, darunter eine Live-Karte für Parkhäuser und Nahverkehr in Ulm.',
+      projects: 'Projekte von Lukas Bossert: AI, summarized, Fahrplan Ulm und App-Generator.',
       notes: 'Persönliche Gedanken zu KI von Lukas Bossert: von Mathe zu Coding, von Systemen, die wir nicht mehr verstehen, zu den Risiken, und warum wir jetzt darüber reden sollten.',
       contact: 'E-Mail, GitHub und LinkedIn von Lukas Bossert.',
       legal: 'Impressum von lukasbossert.com.',
