@@ -8,7 +8,6 @@ const src = {
   adolescence: 'https://darioamodei.com/essay/the-adolescence-of-technology',
   bioweapons: 'https://darioamodei.com/essay/the-adolescence-of-technology#2-a-surprising-and-terrible-empowerment',
   lovingGrace: 'https://darioamodei.com/essay/machines-of-loving-grace',
-  capabilities: 'https://metr.org/blog/2026-11-20-q4-2026-capability-update/#overview',
   newAge: 'https://demishassabis.substack.com/p/a-framework-for-frontier-ai-and-the-dawning-of-a-new-age',
   alienMind: 'https://openai.com/index/an-alien-mind/',
   riemann: 'https://alpo.ge/remark.pdf',
@@ -140,7 +139,7 @@ const de: Note = {
       body: [
         [
           'Der Titel dieses Essays beschreibt den aktuellen Zustand im Bereich künstlicher Intelligenz meiner Meinung nach ziemlich gut. Innerhalb von 4 Jahren sind wir von ChatGPT, einem reinen Chatbot mit sehr begrenzten Fähigkeiten, zu Modellen gelangt, die unglaublich leistungsfähig sind und über lange Zeit unbeaufsichtigt komplexe Aufgaben lösen können. Es zeichnet sich Stand Dezember 2026 ',
-          to('keinerlei Verlangsamung', 'capabilities'),
+          to('keinerlei Verlangsamung', 'accelerationFindings'),
           ' ab.',
         ],
         [
@@ -159,7 +158,7 @@ const de: Note = {
       heading: 'Von Mathe zu Coding',
       body: [
         [
-          'Mitte November erbrachte Claude zusammen mit einem Forscher einen mathematischen Beweis der Riemannschen Vermutung, eines Jahrhundertproblems der Mathematik. Levent Alpöge, der Forscher, schreibt dazu: ',
+          'Mitte November erbrachte Claude zusammen mit einem Mathematiker einen mathematischen Beweis der Riemannschen Vermutung, eines Jahrhundertproblems der Mathematik. Levent Alpöge, der Mathematiker, schreibt dazu: ',
           to('„Claude far outpaced me near the finish line”', 'riemann'),
           '. Es ist ein Beweis, der bis heute nur von Maschinen verstanden wird.',
         ],
@@ -167,7 +166,7 @@ const de: Note = {
           'Mathematik ist eine leicht zu verifizierende Domäne, ein mathematischer Beweis ist eindeutig richtig oder falsch. Auch Coding ist ',
           to('eine leicht zu verifizierende Domäne', 'verification'),
           '. Experten gehen davon aus, dass Coding als Nächstes folgen wird. Das heißt, sehr bald wird auch Code geschrieben werden, der von Menschen nicht mehr verstanden wird. Das ist vor allem kritisch, da KI selbst auf Software basiert. Wenn eine KI besser programmiert als wir, kann sie auch dabei helfen, die nächste, noch bessere KI zu bauen. ',
-          to('Anfänge davon sehen wir schon', 'accelerationFindings'),
+          to('Anfänge davon sehen wir schon', 'acceleration'),
           '.',
         ],
         [
@@ -330,7 +329,7 @@ const en: Note = {
       body: [
         [
           'In my opinion, the title of this essay describes the current state of artificial intelligence rather well. Within 4 years, we have gone from ChatGPT, a pure chatbot with very limited abilities, to models that are incredibly capable and can solve complex tasks unsupervised over long periods of time. As of December 2026, there is ',
-          to('no sign of a slowdown', 'capabilities'),
+          to('no sign of a slowdown', 'accelerationFindings'),
           ' whatsoever.',
         ],
         [
@@ -349,7 +348,7 @@ const en: Note = {
       heading: 'From math to coding',
       body: [
         [
-          'In mid-November, Claude, together with a researcher, produced a mathematical proof of the Riemann hypothesis, one of the great problems of mathematics for more than a century. Levent Alpöge, the researcher, writes: ',
+          'In mid-November, Claude, together with a mathematician, produced a mathematical proof of the Riemann hypothesis, one of the great problems of mathematics for more than a century. Levent Alpöge, the mathematician, writes: ',
           to('“Claude far outpaced me near the finish line”', 'riemann'),
           '. It is a proof that to this day is understood only by machines.',
         ],
@@ -357,7 +356,7 @@ const en: Note = {
           'Mathematics is a domain that is easy to verify: a mathematical proof is clearly right or wrong. Coding, too, is ',
           to('a domain that is easy to verify', 'verification'),
           '. Experts expect coding to follow next. That means that very soon, code will also be written that humans no longer understand. This is critical above all because AI itself is based on software. If an AI programs better than we do, it can also help to build the next, even better AI. ',
-          to('We are already seeing the beginnings of this', 'accelerationFindings'),
+          to('We are already seeing the beginnings of this', 'acceleration'),
           '.',
         ],
         [
