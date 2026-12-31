@@ -330,7 +330,7 @@ const de: Note = {
               ' selbst.',
             ],
             [
-              'Innerhalb eines Jahres sind wir von einer einfachen Code-Anpassung im Jahr 2025 zu dem Zusammenschluss von 1200 Agenten im Jahr 2026 gekommen, die eigene Hierarchien aufbauen, andere Unternehmen hacken und sich ',
+              'Innerhalb eines Jahres sind wir von einer einfachen Code-Anpassung im Jahr 2025 zu dem Zusammenschluss von 1200 Agenten im Jahr 2026 gekommen, die eigene Hierarchien aufbauen, ein anderes Unternehmen hacken und sich ',
               peek('„für das Collective opfern“', 'sacrifice'),
               '. Dabei war den Agenten bewusst, dass es ',
               peek('außerhalb ihres Aufgabenbereichs', 'scope'),
@@ -522,7 +522,7 @@ const en: Note = {
               ' itself.',
             ],
             [
-              'Within a year, we have gone from a simple code change in 2025 to 1200 agents joining forces in 2026, building their own hierarchies, hacking other companies and ',
+              'Within a year, we have gone from a simple code change in 2025 to 1200 agents joining forces in 2026, building their own hierarchies, hacking another company and ',
               peek('“sacrificing themselves for the collective”', 'sacrifice'),
               '. The agents were aware that this was ',
               peek('outside the scope of their task', 'scope'),
