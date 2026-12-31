@@ -1,4 +1,4 @@
-// A passage with a quote behind it (Cot.astro): opens when pointed at, on keyboard focus and on a tap.
+// A passage with a quote or a picture behind it (Peek.astro): opens when pointed at, on keyboard focus and on a tap.
 // Without this script the box opens on hover and focus through base.css.
 export function mount(peek: HTMLElement) {
   const word = peek.querySelector<HTMLElement>('.peek-word');

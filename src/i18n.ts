@@ -41,7 +41,7 @@ export const ui = {
     canvasLabel: 'A data pipeline: sources on the left, sinks on the right, and the sections of this site as stations in between.',
     about: { title: 'About', tech: 'Technologies I use in production', applications: 'Applications', applicationsNote: 'Applications I’ve worked on at SWU, all of them running in production.', theses: 'Theses', thesisTitle: 'Title', agents: 'Developing with AI' },
     projects: { title: 'Projects', soon: 'A few projects will be listed here soon.', live: 'Live site', source: 'Source on GitHub' },
-    notes: { title: 'Notes', cot: 'Quote from the chain of thought', cotSource: 'Source: METR', clipSource: 'full interview from' },
+    notes: { title: 'Notes', cot: 'Quote from the chain of thought', picture: 'Picture', source: 'Source', clipSource: 'full interview from' },
     contact: { title: 'Contact', lead: 'The easiest way to reach me is email.', email: 'Email' },
     footer: { label: 'Legal and language', legal: 'Legal notice', privacy: 'Privacy', otherLang: 'Deutsch', otherLangShort: 'DE', otherLangLabel: 'Auf Deutsch lesen' },
     chat: {
@@ -87,7 +87,7 @@ export const ui = {
     canvasLabel: 'Eine Datenpipeline: Quellen links, Senken rechts, und die Bereiche dieser Seite als Stationen dazwischen.',
     about: { title: 'Über mich', tech: 'Technologien, die ich produktiv einsetze', applications: 'Anwendungen', applicationsNote: 'Anwendungen, an denen ich bei der SWU gearbeitet habe und die alle produktiv im Einsatz sind.', theses: 'Abschlussarbeiten', thesisTitle: 'Titel', agents: 'Entwicklung mit KI' },
     projects: { title: 'Projekte', soon: 'Hier stehen bald ein paar Projekte.', live: 'Live ansehen', source: 'Quellcode auf GitHub' },
-    notes: { title: 'Notizen', cot: 'Zitat aus der Chain of Thought', cotSource: 'Quelle: METR', clipSource: 'ganzes Interview ab' },
+    notes: { title: 'Notizen', cot: 'Zitat aus der Chain of Thought', picture: 'Bild', source: 'Quelle', clipSource: 'ganzes Interview ab' },
     contact: { title: 'Kontakt', lead: 'Am einfachsten erreicht man mich per E-Mail.', email: 'E-Mail' },
     footer: { label: 'Rechtliches und Sprache', legal: 'Impressum', privacy: 'Datenschutz', otherLang: 'English', otherLangShort: 'EN', otherLangLabel: 'Read in English' },
     chat: {

@@ -5,14 +5,14 @@ export interface Link {
   href: string;
 }
 
-/** A passage that shows a quote from an agent's chain of thought (src/data/notes.ts) when pointed at. */
-export interface CotRef {
+/** A passage that shows a quote or a picture (`peeks` in src/data/notes.ts) when pointed at. */
+export interface PeekRef {
   text: string;
-  cot: string;
+  peek: string;
 }
 
-// A part of a paragraph: text, a link or a passage with a quote behind it.
-export type Inline = string | Link | CotRef;
+// A part of a paragraph: text, a link or a passage with a quote or a picture behind it.
+export type Inline = string | Link | PeekRef;
 // A line break inside a paragraph (an address) is a "\n".
 export type Paragraph = string | Inline[];
 export type Block = Paragraph | { list: Paragraph[] } | { fork: Paragraph[] } | { clips: string[] };
