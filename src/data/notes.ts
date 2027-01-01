@@ -202,6 +202,9 @@ export interface NoteSection {
   sub?: NoteSection[];
 }
 
+/** When the essay was written (year-month), shown above its first heading. */
+export const written = '2026-12';
+
 export interface Note {
   sections: NoteSection[];
   /** Set small under the text. */

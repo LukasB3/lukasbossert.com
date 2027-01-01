@@ -821,8 +821,15 @@ main {
   margin-top: 4rem;
 }
 
-.notes section:first-child > h2 {
+.notes section:first-of-type > h2 {
   margin-top: 0;
+}
+
+/* When the essay was written, set like the years on the Projects page. */
+.page-body > p.dateline {
+  margin: 0 0 1.25rem;
+  color: var(--ink-2);
+  font-size: var(--text);
 }
 
 .notes h3 {
