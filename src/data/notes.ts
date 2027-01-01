@@ -29,6 +29,7 @@ const src = {
   openWeightFilters: 'https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities',
   cryptography: 'https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities',
   skydive: 'https://openai.com/index/meet-skydive/',
+  hinton: 'https://www.youtube.com/watch?v=8VaxRMgN2EM&t=539s',
   rewardHacking: 'https://metr.org/blog/2025-06-05-recent-reward-hacking/',
   incidentReport: 'https://metr.org/hugging-face-incident-report-aug-2026.pdf',
   incidentOpenAI: 'https://openai.com/index/hugging-face-incident-and-the-road-ahead/',
@@ -236,7 +237,7 @@ const de: Note = {
     },
     {
       id: 'understanding',
-      heading: 'KI, die wir nicht verstehen',
+      heading: 'Intelligenz, die wir nicht verstehen',
       body: [
         'Wenn normale Software einen Fehler macht, sucht ein Entwickler die entsprechende Zeile im Code und behebt ihn: „Zeile 712 des Programmcodes hat einen Fehler, den fixen wir“. Diese Zeile wurde aktiv von Menschen geschrieben und kann daher leicht ausgebessert werden.',
         [
@@ -256,7 +257,7 @@ const de: Note = {
     },
     {
       id: 'systems',
-      heading: 'KI entwickelt Systeme, die wir nicht verstehen',
+      heading: 'Systeme, die nur noch KI versteht',
       body: [
         [
           'Mitte November erbrachte Claude zusammen mit einem Mathematiker einen Beweis der Riemannschen Vermutung, eines Jahrhundertproblems der Mathematik. Levent Alpöge, der Mathematiker, schreibt dazu: ',
@@ -311,13 +312,16 @@ const de: Note = {
           heading: '2. Gesellschaftliche Disruption',
           body: [
             [
-              'Meiner Meinung nach gibt es (Stand Dezember 2026) eine Diskrepanz zwischen den Fähigkeiten der aktuellen Modelle und der Verbreitung in der Arbeitswelt. Tools wie ',
+              'Der weitere Anstieg an Fähigkeiten der Modelle sowie Tools wie ',
               to('Skydive von OpenAI', 'skydive'),
-              ' zeigen aber gut, dass in naher Zukunft praktisch jede kognitive Arbeit, die rein vor einem Bildschirm stattfindet, ersetzt werden könnte.',
+              ' deuten darauf hin, dass in naher Zukunft praktisch jede kognitive Arbeit, die rein vor einem Bildschirm stattfindet, ersetzt werden könnte. Wirtschaftlich orientierte Unternehmen stehen im Wettbewerb untereinander und damit auch unter Kostendruck. Sobald Unternehmen anfangen, mithilfe von KI Effizienzgewinne zu erreichen, werden Angestellte entlassen und damit Kosten gesenkt. Dadurch haben andere Unternehmen den Druck, dasselbe bei sich zu machen. Das wird massive Auswirkungen auf unsere Gesellschaft haben.',
             ],
-            'Wirtschaftlich orientierte Unternehmen stehen im Wettbewerb untereinander, und damit auch unter Kostendruck. Sobald Unternehmen anfangen, mithilfe von KI Effizienzgewinne zu erreichen, werden Angestellte entlassen und damit Kosten gesenkt. Dadurch haben andere Unternehmen den Druck, dasselbe bei sich zu machen. Das wird massive Auswirkungen auf unsere Gesellschaft haben.',
-            'Neben dem Sinn und der (nicht nur finanziellen) Stabilität, die viele Menschen aus ihrer Arbeit ziehen, ist unsere gesamte Gesellschaft praktisch darum organisiert. Der Staat finanziert sich zu einem großen Teil über die Einkommenssteuer, Rentenpunkte werden über Arbeitsjahre erworben und der Sozialstaat wird durch die arbeitende Bevölkerung finanziert. Dieses System ist fragiler, als es erscheint, wenn Arbeitnehmer ihren Job verlieren und diese Art von Einnahmen für den Staat wegbricht, während gleichzeitig mehr Menschen Unterstützung brauchen und Perspektivlosigkeit die Gesellschaft zusätzlich destabilisiert.',
-            'Zusätzlich findet auch eine extreme Machtkonzentration bei den Firmen statt, welche die leistungsfähigste KI entwickeln. Open-Weight-Modelle können das abschwächen, da diese für jeden frei zugänglich sind. Kurzfristig überwiegt hier jedoch das Risiko, das wie oben beschrieben von diesen Open-Weight-Modellen ausgeht. Langfristig werden sie wichtig, um maschinelle Intelligenz allen gleich zugänglich zu machen.',
+            'Neben dem Sinn und der (nicht nur finanziellen) Stabilität, die viele Menschen aus ihrer Arbeit ziehen, ist unsere gesamte Gesellschaft praktisch darum organisiert. Der Staat und die sozialen Sicherungssysteme finanzieren sich zu einem großen Teil über Steuern und Abgaben auf Arbeit. Dieses System ist fragiler, als es erscheint, wenn Arbeitnehmer ihren Job verlieren und diese Art von Einnahmen für den Staat wegbricht, während gleichzeitig mehr Menschen Unterstützung brauchen und Perspektivlosigkeit die Gesellschaft zusätzlich destabilisiert.',
+            [
+              'Zusätzlich findet auch eine extreme Machtkonzentration bei den Firmen statt, welche die leistungsfähigste KI entwickeln. Open-Weight-Modelle können das abschwächen, da diese für jeden frei zugänglich sind. Kurzfristig ',
+              to('überwiegt hier jedoch das Risiko', 'hinton'),
+              ', das wie oben beschrieben von diesen Open-Weight-Modellen ausgeht. Langfristig werden sie wichtig, um maschinelle Intelligenz allen zugänglich zu machen.',
+            ],
           ],
         },
         {
@@ -438,7 +442,7 @@ const en: Note = {
     },
     {
       id: 'understanding',
-      heading: 'AI we do not understand',
+      heading: 'Intelligence we do not understand',
       body: [
         'When normal software makes a mistake, a developer looks for the relevant line in the code and fixes it: “Line 712 of the program code has a bug, we’ll fix it.” This line was actively written by humans and can therefore easily be repaired.',
         [
@@ -458,7 +462,7 @@ const en: Note = {
     },
     {
       id: 'systems',
-      heading: 'AI builds systems we do not understand',
+      heading: 'Systems only AI understands',
       body: [
         [
           'In mid-November, Claude, together with a mathematician, produced a proof of the Riemann hypothesis, one of the great problems of mathematics for more than a century. Levent Alpöge, the mathematician, writes: ',
@@ -513,13 +517,16 @@ const en: Note = {
           heading: '2. Societal disruption',
           body: [
             [
-              'In my opinion, there is (as of December 2026) a discrepancy between the capabilities of the current models and their adoption in the working world. But tools like ',
+              'The continuing rise in the models’ capabilities and tools like ',
               to('Skydive from OpenAI', 'skydive'),
-              ' show well that in the near future, practically any cognitive work that takes place purely in front of a screen could be replaced.',
+              ' suggest that in the near future, practically any cognitive work that takes place purely in front of a screen could be replaced. Profit-oriented companies compete with one another and are therefore also under cost pressure. As soon as companies start to achieve efficiency gains with the help of AI, employees will be laid off and costs cut. This puts pressure on other companies to do the same. It will have a massive impact on our society.',
             ],
-            'Profit-oriented companies compete with one another and are therefore also under cost pressure. As soon as companies start to achieve efficiency gains with the help of AI, employees will be laid off and costs cut. This puts pressure on other companies to do the same. It will have a massive impact on our society.',
-            'Besides the meaning and the (not only financial) stability that many people draw from their work, practically our entire society is organized around it. The state finances itself to a large extent through income tax, pension points are earned through years of work, and the welfare state is funded by the working population. This system is more fragile than it seems if employees lose their jobs and this kind of revenue falls away for the state, while at the same time more people need support and a lack of prospects destabilizes society further.',
-            'In addition, there is an extreme concentration of power in the companies that develop the most capable AI. Open-weight models can mitigate this, since they are freely accessible to everyone. In the short term, however, this is outweighed by the risk that, as described above, these open-weight models pose. In the long term, they will be important for making machine intelligence equally accessible to everyone.',
+            'Besides the meaning and the (not only financial) stability that many people draw from their work, practically our entire society is organized around it. The state and the social security systems are financed to a large extent through taxes and contributions on work. This system is more fragile than it seems if employees lose their jobs and this kind of revenue falls away for the state, while at the same time more people need support and a lack of prospects destabilizes society further.',
+            [
+              'In addition, there is an extreme concentration of power in the companies that develop the most capable AI. Open-weight models can mitigate this, since they are freely accessible to everyone. In the short term, however, ',
+              to('this is outweighed by the risk', 'hinton'),
+              ' that, as described above, these open-weight models pose. In the long term, they will be important for making machine intelligence accessible to everyone.',
+            ],
           ],
         },
         {
