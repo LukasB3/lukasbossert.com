@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Rail from '../components/Rail.astro';
 import RichText from '../components/RichText.astro';
 import { routes, ui, type Lang } from '../i18n';
-import { notes, type NoteSection } from '../data/notes';
+import { notes, written, type NoteSection } from '../data/notes';
 
 interface Props {
   lang: Lang;
@@ -12,6 +12,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = ui[lang];
 const note = notes[lang];
+const date = new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(written));
 // The rail: one station per section, the risks with their own under them, then the other three sections of the site.
 const station = (s: NoteSection) => ({ label: s.heading, href: `#${s.id}`, sub: s.sub?.map((x) => ({ label: x.heading, href: `#${x.id}` })) });
 const ends = (['about', 'projects', 'contact'] as const).map((k) => ({ label: t.nav[k], href: routes[k][lang] }));
@@ -24,6 +25,7 @@ const ends = (['about', 'projects', 'contact'] as const).map((k) => ({ label: t.
       <Rail lang={lang} stations={note.sections.map(station)} ends={ends} />
     </header>
     <div class="page-body notes">
+      <p class="dateline"><time datetime={written}>{date}</time></p>
       {note.sections.map((s) => (
         <section id={s.id}>
           <h2>{s.href ? <a href={s.href} target="_blank" rel="noopener">{s.heading}</a> : s.heading}</h2>

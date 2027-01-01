@@ -16,8 +16,11 @@ const src = {
   lovingGrace: 'https://darioamodei.com/essay/machines-of-loving-grace',
   newAge: 'https://demishassabis.substack.com/p/a-framework-for-frontier-ai-and-the-dawning-of-a-new-age',
   alienMind: 'https://openai.com/index/an-alien-mind/',
+  sparseCircuits: 'https://openai.com/index/understanding-neural-networks-through-sparse-circuits/',
+  tracingThoughts: 'https://www.anthropic.com/research/tracing-thoughts-language-model',
+  interpretability: 'https://transformer-circuits.pub/2026/priorities-update/index.html',
   riemann: 'https://alpo.ge/remark.pdf',
-  verification: 'https://www.anthropic.com/research/formal-verification',
+  verifiability: 'https://karpathy.bearblog.dev/verifiability/',
   acceleration: 'https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/',
   accelerationFindings: 'https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/#key-findings',
   riskUpdate: 'https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf',
@@ -190,7 +193,7 @@ export const clips = {
 } satisfies Record<string, Clip>;
 
 export interface NoteSection {
-  /** The section's address (/notes#coding) and its station on the rail. */
+  /** The section's address (/notes#systems) and its station on the rail. */
   id: string;
   heading: string;
   /** The heading itself links to a source. */
@@ -198,6 +201,9 @@ export interface NoteSection {
   body: Block[];
   sub?: NoteSection[];
 }
+
+/** When the essay was written (year-month), shown above its first heading. */
+export const written = '2026-12';
 
 export interface Note {
   sections: NoteSection[];
@@ -229,32 +235,39 @@ const de: Note = {
       ],
     },
     {
-      id: 'coding',
-      heading: 'Von Mathe zu Coding',
+      id: 'understanding',
+      heading: 'KI, die wir nicht verstehen',
       body: [
+        'Wenn normale Software einen Fehler macht, sucht ein Entwickler die entsprechende Zeile im Code und behebt ihn: „Zeile 712 des Programmcodes hat einen Fehler, den fixen wir“. Diese Zeile wurde aktiv von Menschen geschrieben und kann daher leicht ausgebessert werden.',
         [
-          'Mitte November erbrachte Claude zusammen mit einem Mathematiker einen mathematischen Beweis der Riemannschen Vermutung, eines Jahrhundertproblems der Mathematik. Levent Alpöge, der Mathematiker, schreibt dazu: ',
-          to('„Claude far outpaced me near the finish line”', 'riemann'),
-          '. Es ist ein Beweis, der bis heute nur von Maschinen verstanden wird.',
-        ],
-        [
-          'Mathematik ist eine leicht zu verifizierende Domäne, ein mathematischer Beweis ist eindeutig richtig oder falsch. Auch Coding ist ',
-          to('eine leicht zu verifizierende Domäne', 'verification'),
-          '. Experten gehen davon aus, dass Coding als Nächstes folgen wird. Das heißt, sehr bald wird auch Code geschrieben werden, der von Menschen nicht mehr verstanden wird. Das ist vor allem kritisch, da KI selbst auf Software basiert. Wenn eine KI besser programmiert als wir, kann sie auch dabei helfen, die nächste, noch bessere KI zu bauen. ',
-          to('Anfänge davon sehen wir schon', 'acceleration'),
+          'Bei KI gibt es diese Zeile 712 nicht. Menschen schreiben zwar die Software, mit der KI trainiert wird, aber nicht das, was dabei entsteht. KI ist ein neuronales Netz, ähnlich unserem Gehirn, das mithilfe riesiger Datenmengen im Trainingsprozess lernt, das statistisch wahrscheinlichste nächste Wort vorherzusagen. ',
+          to('Das Ergebnis ist ein dichtes Netz von Verbindungen, das für Menschen kaum zu entschlüsseln ist', 'sparseCircuits'),
           '.',
         ],
         [
-          'Noch geben Menschen dabei die Richtung vor. Wenn der Kreislauf sich irgendwann schließt und KI komplett selbstständig die Entwicklung ihres Nachfolgers übernimmt, spricht man von rekursiver Selbstverbesserung. Diese Modelle könnten noch einmal ungleich fähiger sein als die aktuellen, und da Modelle von ihrer Grundintelligenz (die neben mehr Rechenleistung und Daten auch durch algorithmische Verbesserungen verbessert werden kann) auf alle anderen Bereiche generalisieren, würde das große Auswirkungen auf alle anderen Bereiche (Chemie, Biologie, Robotik etc.) haben. Dieses Thema ist jedoch mit großer Unsicherheit verbunden, Anthropic hat den Status dieses Risikos selbst ',
-          to('auf „Ungewiss“ gesetzt', 'riskUpdate'),
-          '.',
+          'KI deshalb als „stochastischen Papagei“ zu bezeichnen, der nur das nächste Wort vorhersagt, wird dem Ganzen nicht gerecht. Es beschreibt zwar, was am Ende herauskommt, nicht jedoch, ',
+          to('was im Inneren dafür alles passieren muss', 'tracingThoughts'),
+          '. Es gibt ',
+          to('Ansätze', 'interpretability'),
+          ', wie wir dieses Innenleben erklärbar machen könnten, wir verstehen es bis heute aber nur in Bruchstücken.',
         ],
+        'Trotzdem lassen wir diese Modelle in der Zwischenzeit selbstständig handeln. Wir geben ihnen agentische Fähigkeiten, mithilfe derer sie in der digitalen Welt Computer bedienen können, Software schreiben und Aufgaben ohne Aufsicht erledigen. In nicht allzu ferner Zukunft wird das durch Robotik auch in der physischen Welt der Fall sein.',
       ],
     },
     {
       id: 'systems',
-      heading: 'Von Coding zu Systemen, die wir nicht mehr verstehen',
+      heading: 'KI entwickelt Systeme, die wir nicht verstehen',
       body: [
+        [
+          'Mitte November erbrachte Claude zusammen mit einem Mathematiker einen Beweis der Riemannschen Vermutung, eines Jahrhundertproblems der Mathematik. Levent Alpöge, der Mathematiker, schreibt dazu: ',
+          to('„Claude far outpaced me near the finish line“', 'riemann'),
+          '. Es ist ein Beweis, der bis heute nur von Maschinen verstanden wird.',
+        ],
+        [
+          'Mathematik ist eine leicht zu verifizierende Domäne, ein mathematischer Beweis ist eindeutig richtig oder falsch. Ähnlich ist es beim Coding: Ob ein Programm das tut, was es soll, ',
+          to('lässt sich mit Tests schnell und automatisch prüfen', 'verifiability'),
+          '. Diese Verifizierbarkeit ist dafür verantwortlich, wie leicht KI Menschen in dem jeweiligen Bereich übertreffen kann. In der Mathematik passiert das gerade. Folgt Coding als Nächstes, wird sehr bald auch Code geschrieben, den Menschen nicht mehr verstehen.',
+        ],
         'KI wird in Zukunft also die Fähigkeit haben, extrem komplexe Software schreiben zu können. Stellt man sich nun zwei Unternehmen vor, welche beide ihre Software von KI schreiben lassen. Im ersten prüfen und verstehen Menschen jede Zeile, das dauert drei Monate. Das zweite verzichtet darauf und ist nach einer Woche fertig. Einem Endkunden ist es egal, wie das Endergebnis zustande kommt, er möchte nur ein funktionierendes Produkt bzw. funktionierende Software, und das möglichst schnell. Früher oder später muss das erste Unternehmen also nachziehen, da es sonst langfristig im Wettbewerb untergehen würde.',
         [
           'Das Argument, dass Menschen jede Zeile Code verstehen müssen, verliert an Bedeutung. Ende 2026 schreiben die Modelle optimierten Code, auch bei komplexeren Projekten. Das sieht man allein daran, dass Modelle Fehler in von Menschen geschriebener Software finden, die ',
@@ -262,12 +275,12 @@ const de: Note = {
           ' geblieben sind. Zum Bottleneck wird damit zunehmend der Mensch. Modelle der Zukunft werden zusätzlich noch leistungsfähiger sein. Und selbst wenn der Zugang zu diesen eingeschränkt werden sollte, bleibt die Fähigkeitsuntergrenze die der heute zur Verfügung stehenden Open-Weight-Modelle.',
         ],
         'Noch dramatischer wird der Druck im Militär sein. Auch hier wird der Mensch der langsamste Faktor sein. Wenn komplett autonome Systeme deutlich schneller agieren können als ein System, bei dem ein Mensch die Kontrolle hat und das finale Kommando gibt, wird sich auch hier das komplett autonome System durchsetzen.',
-        'Langfristig wird sich das durchsetzen, was komplett von KI gebaut ist. Auf individueller Ebene wird KI dabei immer die beste Entscheidung treffen: Unternehmen, Systeme und das Militär werden effizienter. Allerdings werden diese Systeme, vor allem wenn sie anschließend anfangen untereinander zu kommunizieren (z.B. der Finanz- mit dem Energiesektor), so komplex sein, dass wir sie als Menschheit nicht mehr verstehen.',
+        'Langfristig wird sich das durchsetzen, was komplett von KI gebaut ist. Für jedes Unternehmen und jedes Militär ist das verständlich, denn anders würde man zurückfallen. In der Gesamtheit entstehen dadurch aber Systeme, die wir als Menschheit nicht mehr verstehen. Erklären kann das uns dann nur noch die KI, also ausgerechnet das System, das wir ebenfalls nicht verstehen.',
       ],
     },
     {
       id: 'risks',
-      heading: 'Risiken',
+      heading: 'Weitere Risiken',
       body: [],
       sub: [
         {
@@ -303,7 +316,7 @@ const de: Note = {
               ' zeigen aber gut, dass in naher Zukunft praktisch jede kognitive Arbeit, die rein vor einem Bildschirm stattfindet, ersetzt werden könnte.',
             ],
             'Wirtschaftlich orientierte Unternehmen stehen im Wettbewerb untereinander, und damit auch unter Kostendruck. Sobald Unternehmen anfangen, mithilfe von KI Effizienzgewinne zu erreichen, werden Angestellte entlassen und damit Kosten gesenkt. Dadurch haben andere Unternehmen den Druck, dasselbe bei sich zu machen. Das wird massive Auswirkungen auf unsere Gesellschaft haben.',
-            'Neben dem Sinn und der (nicht nur finanziellen) Stabilität, die viele Menschen aus ihrer Arbeit ziehen, ist unsere gesamte Gesellschaft praktisch darum organisiert. Der Staat finanziert sich zu einem großen Teil über die Einkommenssteuer, Rentenpunkte werden über Arbeitsjahre erworben und der Sozialstaat wird durch die arbeitende Bevölkerung finanziert. Dieses System ist fragiler, als es erscheint, wenn Arbeitnehmer ihren Job verlieren und diese Art von Einkommen für den Staat komplett wegbricht, während gleichzeitig mehr Menschen Unterstützung brauchen.',
+            'Neben dem Sinn und der (nicht nur finanziellen) Stabilität, die viele Menschen aus ihrer Arbeit ziehen, ist unsere gesamte Gesellschaft praktisch darum organisiert. Der Staat finanziert sich zu einem großen Teil über die Einkommenssteuer, Rentenpunkte werden über Arbeitsjahre erworben und der Sozialstaat wird durch die arbeitende Bevölkerung finanziert. Dieses System ist fragiler, als es erscheint, wenn Arbeitnehmer ihren Job verlieren und diese Art von Einnahmen für den Staat wegbricht, während gleichzeitig mehr Menschen Unterstützung brauchen und Perspektivlosigkeit die Gesellschaft zusätzlich destabilisiert.',
             'Zusätzlich findet auch eine extreme Machtkonzentration bei den Firmen statt, welche die leistungsfähigste KI entwickeln. Open-Weight-Modelle können das abschwächen, da diese für jeden frei zugänglich sind. Kurzfristig überwiegt hier jedoch das Risiko, das wie oben beschrieben von diesen Open-Weight-Modellen ausgeht. Langfristig werden sie wichtig, um maschinelle Intelligenz allen gleich zugänglich zu machen.',
           ],
         },
@@ -313,8 +326,8 @@ const de: Note = {
           body: [
             'Das größte und potenziell existenzielle Risiko für die Menschheit ist der Kontrollverlust über KI. Kernproblem hierbei ist Alignment: Wie kann man sicherstellen, dass eine KI wirklich genau das macht, was man gemeint hat?',
             'Modelle lernen vereinfacht gesagt in zwei Schritten: Zunächst wird mit sämtlichen Daten des Internets eine Art Grundintelligenz aufgebaut, anschließend werden der KI durch Reinforcement Learning durch das wiederholte Lösen von Aufgaben bestimmte Verhaltensweisen antrainiert. Ein Bewerter (Software) überprüft dabei das Ergebnis der KI, das zum Lösen der Aufgabe geführt hat, und vergibt eine Belohnung (Reward). Wenn die KI einen Reward bekommt, wird dieser Lösungsweg bzw. das entsprechende Verhalten verstärkt. Zu diesem Reward führen allerdings zwei Wege:',
-            { fork: ['Die KI löst die Aufgabe so, wie es gemeint war.', 'Die KI findet einen Weg, der überhaupt nicht vorgesehen, war oder sie täuscht den Bewerter.'] },
-            'Bemerkt der Bewerter anschließend nicht, dass die Aufgabe nicht auf dem vorgesehenen Weg gelöst wurde, lernt die KI dieses schlechte Verhalten.',
+            { fork: ['Die KI löst die Aufgabe so, wie es gemeint war.', 'Die KI findet einen Weg, der überhaupt nicht vorgesehen war, oder sie täuscht den Bewerter.'] },
+            'Bemerkt der Bewerter anschließend nicht, dass die Aufgabe nicht auf dem vorgesehenen Weg gelöst wurde oder dass er getäuscht wurde, lernt die KI dieses schlechte Verhalten.',
             [
               'Wie sich das Problem verändert, zeigen folgende Fälle:\nIm Jahr 2025 sollte eine KI ein möglichst schnelles Programm schreiben. Statt das Programm an sich schneller zu machen, veränderte die KI jedoch einfach ',
               to('die Zeitmessung', 'rewardHacking'),
@@ -343,6 +356,11 @@ const de: Note = {
               to('sich selbst verbessernder KI', 'acceleration'),
               '.',
             ],
+            [
+              'KI hilft schon heute dabei, die nächste KI zu entwickeln, aber noch geben Menschen dabei die Richtung vor. Wenn der Kreislauf sich irgendwann schließt und KI komplett selbstständig die Entwicklung ihres Nachfolgers übernimmt, spricht man von rekursiver Selbstverbesserung. Diese Modelle würden noch einmal ungleich fähiger sein als die aktuellen. Und weil sich diese höhere Grundintelligenz auf alle anderen Bereiche überträgt, hätte das auch große Auswirkungen auf alle anderen Felder, wie etwa auch Biologie oder Robotik. Das potenzielle Ausmaß ist enorm, wie groß das konkrete Risiko ist, ',
+              to('lässt sich Stand heute aber nicht genau sagen', 'riskUpdate'),
+              '.',
+            ],
           ],
         },
       ],
@@ -352,9 +370,9 @@ const de: Note = {
       heading: 'Gemeinsam bremsen',
       body: [
         [
-          'Der Sinn dieses Textes soll nicht sein, Untergangsstimmung zu verbreiten. Einen genau so langen Text könnte man über die möglichen, ',
+          'Der Sinn dieses Textes soll nicht sein, Untergangsstimmung zu verbreiten. Einen genauso langen Text könnte man über die möglichen, ',
           to('unglaublich positiven Effekte von KI', 'lovingGrace'),
-          ' schreiben. KI wird unglaubliche Fortschritte in Wissenschaft und Technik erreichen. Darüber, was hier erreichbar sein wird, lässt sich mit unserer begrenzten, menschlichen Intelligenz nur spekulieren. Mithilfe von KI wird ein Großteil der Krankheiten heilbar sein und es ist damit möglich, eine Welt zu erschaffen, in der ein Großteil der Arbeit und Dienstleistungen von Robotern übernommen wird. Damit können Milliarden Menschen ein deutlich besseres, sorgenfreieres Leben führen.',
+          ' schreiben. KI wird unglaubliche Fortschritte in Wissenschaft und Technik erreichen. Darüber, was hier erreichbar sein wird, lässt sich mit unserer begrenzten, menschlichen Intelligenz nur spekulieren. Mithilfe von KI wird ein Großteil der Krankheiten heilbar sein und es ist damit möglich, eine Welt zu erschaffen, in der ein Großteil der Arbeit und Dienstleistungen von Robotern übernommen wird. Damit können Milliarden Menschen ein deutlich besseres und sorgenfreieres Leben führen.',
         ],
         [
           'Diese positiven Effekte lassen sich aber auch ein paar Jahre verzögert erreichen. Aktuell fordern die führenden KI-Labs und Techunternehmen dringlicher denn je, dass die weitere Entwicklung verlangsamt werden sollte und mehr Fokus auf Sicherheit statt auf noch schnellere Verbesserung der Fähigkeiten gelegt werden sollte (',
@@ -367,7 +385,7 @@ const de: Note = {
           to('Google', 'paceGoogle'),
           ', ',
           to('Meta', 'paceMeta'),
-          '). Das Problem ist, dass kein Unternehmen allein die weitere Entwicklung bremsen kann, ohne dabei von anderen überholt zu werden. Zusätzlich gibt es den geopolitischen Konflikt zwischen den USA und China. Als Menschheit haben wir schon andere bedrohliche Konflikte bewältigt, wie etwa die Gefahr von Atomwaffen im kalten Krieg. Der Unterschied zu der heutigen Situation ist jedoch, dass es einen 3. Akteur gibt: Die KI selbst. Damit hier etwas katastrophal schief gehen kann, braucht es auch keine Adoption der Technologie in der Breite, sondern nur einen einzigen Kontrollverlust in einem der Labs.',
+          '). Das Problem ist, dass kein Unternehmen allein die weitere Entwicklung bremsen kann, ohne dabei von anderen überholt zu werden. Zusätzlich gibt es den geopolitischen Konflikt zwischen den USA und China. Als Menschheit haben wir schon andere bedrohliche Konflikte bewältigt, wie etwa die Gefahr von Atomwaffen im Kalten Krieg. Der Unterschied zu der heutigen Situation ist jedoch, dass es einen 3. Akteur gibt: Die KI selbst. Damit hier etwas katastrophal schiefgehen kann, braucht es auch keine Adoption der Technologie in der Breite, sondern in einer komplett vernetzten Welt nur einen einzigen Kontrollverlust in einem der Labs.',
         ],
         [
           'Es braucht daher staatliche Regulierung und internationale Absprachen. Leider sind politische Institutionen langsam und aktuell nicht ausreichend, um mit dem rasanten Fortschritt im Bereich KI mitzuhalten. Man sollte ein breiteres Verständnis in der Gesellschaft für die potenziellen Auswirkungen von KI schaffen, damit dieses Thema mehr in die Öffentlichkeit rückt und mit mehr Dringlichkeit behandelt wird. ',
@@ -381,18 +399,18 @@ const de: Note = {
       heading: 'Ein Test für uns als Menschheit',
       body: [
         [
-          'Der Gedanke dieses Textes war es, sich die Auswirkungen einer weiter so schnell fortschreitenden Entwicklung ohne Verlangsamung und mehr Fokus auf Sicherheit klarzumachen, sowie der Folgen, die das für uns als Gesellschaft haben könnte. Wir befinden uns wahrscheinlich ',
+          'Der Gedanke dieses Textes war es, sich die Auswirkungen einer weiter so schnell fortschreitenden Entwicklung ohne Verlangsamung und mehr Fokus auf Sicherheit klarzumachen, sowie der Folgen, die das für uns als Gesellschaft haben könnte. Wir befinden uns eventuell ',
           to('am Beginn der Singularität', 'singularity'),
           ', bei der maschinelle Intelligenz ',
           to('durch rekursive Selbstverbesserung exponentiell besser', 'intelligenceExplosion'),
-          ' wird. Man kann nicht in Worte fassen, was für Auswirkungen das haben wird. Es wäre die letzte Erfindung der Menschheit, denn ab dann käme der Fortschritt nur noch von Maschinen – mit oder ohne uns. Wahrscheinlich eine idealisierte Vorstellung, aber wenn man das verinnerlicht, werden Konflikte sowie der Wettkampf zwischen uns als Menschen vielleicht doch kleiner.',
+          ' wird. Man kann nicht in Worte fassen, was für Auswirkungen das haben würde. Es wäre die letzte Erfindung der Menschheit, denn ab dann käme der Fortschritt nur noch von Maschinen – mit oder ohne uns. Das klingt nach Science-Fiction, aber es gibt kein Naturgesetz, welches Intelligenz auf biologische Gehirne beschränkt. Intelligenz kann genauso auf Silizium entstehen und dort weit über unsere hinausgehen. Wahrscheinlich eine idealisierte Vorstellung, aber wenn man das verinnerlicht, werden Konflikte sowie der Wettkampf zwischen uns als Menschen vielleicht doch kleiner.',
         ],
         { clips: ['gates-3'] },
         'Ich glaube, dass das Thema KI wirklich ein Test für uns als Menschheit ist. Je mehr ich über dieses Thema lese, desto mehr merke ich, wie viele offene Fragen es gibt. Aufgrund dieser Ungewissheit ist es daher völlig ok, sich nicht damit zu beschäftigen. Ich halte es nur für gefährlich, das Ganze als Hype um Börsengänge oder als Strategie abzutun, um Wettbewerber auszuschalten. Denn dann verschiebt sich die Diskussion weg von der eigentlichen Thematik. Für mich persönlich bin ich zu dem Schluss gekommen, dass ich aktiv über dieses Thema reden möchte. Denn ich denke, dass jeder noch so einfache Mensch wie ich selbst seinen kleinen Beitrag dazu leisten kann, dass wir diese Übergangsphase gemeinsam erfolgreich bestehen.',
       ],
     },
   ],
-  footnote: '* dieser Text spiegelt meine persönliche Meinung wider und wurde im Original von mir auf Deutsch geschrieben und anschließend von Claude ins Englische übersetzt.',
+  footnote: '* Dieser Text spiegelt meine persönliche Meinung wider und wurde im Original von mir auf Deutsch geschrieben und anschließend von Claude ins Englische übersetzt.',
 };
 
 const en: Note = {
@@ -419,32 +437,39 @@ const en: Note = {
       ],
     },
     {
-      id: 'coding',
-      heading: 'From math to coding',
+      id: 'understanding',
+      heading: 'AI we do not understand',
       body: [
+        'When normal software makes a mistake, a developer looks for the relevant line in the code and fixes it: “Line 712 of the program code has a bug, we’ll fix it.” This line was actively written by humans and can therefore easily be repaired.',
         [
-          'In mid-November, Claude, together with a mathematician, produced a mathematical proof of the Riemann hypothesis, one of the great problems of mathematics for more than a century. Levent Alpöge, the mathematician, writes: ',
-          to('“Claude far outpaced me near the finish line”', 'riemann'),
-          '. It is a proof that to this day is understood only by machines.',
-        ],
-        [
-          'Mathematics is a domain that is easy to verify: a mathematical proof is clearly right or wrong. Coding, too, is ',
-          to('a domain that is easy to verify', 'verification'),
-          '. Experts expect coding to follow next. That means that very soon, code will also be written that humans no longer understand. This is critical above all because AI itself is based on software. If an AI programs better than we do, it can also help to build the next, even better AI. ',
-          to('We are already seeing the beginnings of this', 'acceleration'),
+          'With AI, this line 712 does not exist. Humans do write the software that AI is trained with, but not what comes out of it. AI is a neural network, similar to our brain, that uses huge amounts of data in the training process to learn to predict the statistically most likely next word. ',
+          to('The result is a dense web of connections that humans can hardly decipher', 'sparseCircuits'),
           '.',
         ],
         [
-          'For now, humans still set the direction. If the loop closes at some point and AI takes over the development of its successor completely on its own, this is called recursive self-improvement. These models could once again be far more capable than the current ones, and since models generalize from their base intelligence (which can be improved not only through more computing power and data but also through algorithmic improvements) to all other areas, this would have major effects on all other areas (chemistry, biology, robotics etc.). However, this topic involves great uncertainty; Anthropic itself has set the status of this risk ',
-          to('to “uncertain”', 'riskUpdate'),
-          '.',
+          'Calling AI a “stochastic parrot” because of this, one that only predicts the next word, does not do it justice. It does describe what comes out in the end, but not ',
+          to('everything that has to happen inside for that', 'tracingThoughts'),
+          '. There are ',
+          to('approaches', 'interpretability'),
+          ' to making these inner workings explainable, but to this day we understand them only in fragments.',
         ],
+        'Even so, in the meantime we let these models act on their own. We give them agentic abilities with which they can operate computers in the digital world, write software and complete tasks without supervision. In the not too distant future, robotics will make this the case in the physical world as well.',
       ],
     },
     {
       id: 'systems',
-      heading: 'From coding to systems we no longer understand',
+      heading: 'AI builds systems we do not understand',
       body: [
+        [
+          'In mid-November, Claude, together with a mathematician, produced a proof of the Riemann hypothesis, one of the great problems of mathematics for more than a century. Levent Alpöge, the mathematician, writes: ',
+          to('“Claude far outpaced me near the finish line”', 'riemann'),
+          '. It is a proof that to this day is understood only by machines.',
+        ],
+        [
+          'Mathematics is a domain that is easy to verify: a mathematical proof is clearly right or wrong. It is similar with coding: whether a program does what it is supposed to do ',
+          to('can be checked quickly and automatically with tests', 'verifiability'),
+          '. This verifiability determines how easily AI can surpass humans in the area in question. In mathematics, this is happening right now. If coding follows next, code will very soon also be written that humans no longer understand.',
+        ],
         'So in the future, AI will have the ability to write extremely complex software. Now imagine two companies that both have their software written by AI. In the first, humans check and understand every line, which takes three months. The second does without this and is finished after a week. An end customer does not care how the end result comes about; they just want a working product or working software, and as quickly as possible. Sooner or later, the first company will therefore have to follow suit, because otherwise it would go under in the competition in the long run.',
         [
           'The argument that humans have to understand every line of code is losing weight. At the end of 2026, the models write optimized code, even in more complex projects. You can see this from the mere fact that models find bugs in human-written software that had ',
@@ -452,12 +477,12 @@ const en: Note = {
           '. Humans are thus increasingly becoming the bottleneck. On top of that, the models of the future will be even more capable. And even if access to them were to be restricted, the lower limit of capabilities remains that of the open-weight models available today.',
         ],
         'The pressure in the military will be even more dramatic. Here, too, humans will be the slowest factor. If completely autonomous systems can act much faster than a system in which a human has control and gives the final command, the completely autonomous system will prevail here as well.',
-        'In the long run, what is built entirely by AI will prevail. At the individual level, AI will always make the best decision: companies, systems and the military will become more efficient. However, these systems, especially once they start communicating with each other (e.g. the financial sector with the energy sector), will be so complex that we as humanity no longer understand them.',
+        'In the long run, what is built entirely by AI will prevail. For every company and every military this is understandable, because otherwise they would fall behind. Taken as a whole, however, this creates systems that we as humanity no longer understand. Then only AI will be able to explain them to us, the very system that we do not understand either.',
       ],
     },
     {
       id: 'risks',
-      heading: 'Risks',
+      heading: 'Further risks',
       body: [],
       sub: [
         {
@@ -493,7 +518,7 @@ const en: Note = {
               ' show well that in the near future, practically any cognitive work that takes place purely in front of a screen could be replaced.',
             ],
             'Profit-oriented companies compete with one another and are therefore also under cost pressure. As soon as companies start to achieve efficiency gains with the help of AI, employees will be laid off and costs cut. This puts pressure on other companies to do the same. It will have a massive impact on our society.',
-            'Besides the meaning and the (not only financial) stability that many people draw from their work, practically our entire society is organized around it. The state finances itself to a large extent through income tax, pension points are earned through years of work, and the welfare state is funded by the working population. This system is more fragile than it seems if employees lose their jobs and this kind of income breaks away completely for the state, while at the same time more people need support.',
+            'Besides the meaning and the (not only financial) stability that many people draw from their work, practically our entire society is organized around it. The state finances itself to a large extent through income tax, pension points are earned through years of work, and the welfare state is funded by the working population. This system is more fragile than it seems if employees lose their jobs and this kind of revenue falls away for the state, while at the same time more people need support and a lack of prospects destabilizes society further.',
             'In addition, there is an extreme concentration of power in the companies that develop the most capable AI. Open-weight models can mitigate this, since they are freely accessible to everyone. In the short term, however, this is outweighed by the risk that, as described above, these open-weight models pose. In the long term, they will be important for making machine intelligence equally accessible to everyone.',
           ],
         },
@@ -504,7 +529,7 @@ const en: Note = {
             'The greatest and potentially existential risk for humanity is losing control over AI. The core problem here is alignment: how can you make sure that an AI really does exactly what you meant?',
             'Put simply, models learn in two steps: first, a kind of base intelligence is built up from all the data on the internet; then the AI is trained in certain behaviors through reinforcement learning, by solving tasks over and over again. A grader (software) checks the AI’s result from solving the task and gives a reward. If the AI receives a reward, this way of solving the task, or the corresponding behavior, is reinforced. However, two ways lead to this reward:',
             { fork: ['The AI solves the task the way it was meant.', 'The AI finds a way that was not intended at all, or it deceives the grader.'] },
-            'If the grader then does not notice that the task was not solved in the intended way, the AI learns this bad behavior.',
+            'If the grader then does not notice that the task was not solved in the intended way or that it has been deceived, the AI learns this bad behavior.',
             [
               'The following cases show how the problem is changing:\nIn 2025, an AI was supposed to write a program that was as fast as possible. But instead of making the program itself faster, the AI simply changed ',
               to('the time measurement', 'rewardHacking'),
@@ -533,6 +558,11 @@ const en: Note = {
               to('self-improving AI', 'acceleration'),
               '.',
             ],
+            [
+              'AI is already helping to develop the next AI today, but for now humans still set the direction. If the loop closes at some point and AI takes over the development of its successor completely on its own, this is called recursive self-improvement. These models would once again be far more capable than the current ones. And because this higher base intelligence carries over to all other areas, it would also have major effects on all other fields, such as biology or robotics. The potential scale is enormous, but how big the concrete risk is ',
+              to('cannot be said exactly as of today', 'riskUpdate'),
+              '.',
+            ],
           ],
         },
       ],
@@ -544,7 +574,7 @@ const en: Note = {
         [
           'The point of this text is not to spread a sense of doom. One could write an equally long text about the possible, ',
           to('incredibly positive effects of AI', 'lovingGrace'),
-          '. AI will achieve incredible advances in science and technology. With our limited human intelligence, we can only speculate about what will be achievable here. With the help of AI, a large share of diseases will be curable, which makes it possible to create a world in which a large share of work and services is taken over by robots. Billions of people could then lead significantly better, more carefree lives.',
+          '. AI will achieve incredible advances in science and technology. With our limited human intelligence, we can only speculate about what will be achievable here. With the help of AI, a large share of diseases will be curable, which makes it possible to create a world in which a large share of work and services is taken over by robots. Billions of people could then lead significantly better and more carefree lives.',
         ],
         [
           'But these positive effects can also be achieved a few years later. Right now, the leading AI labs and tech companies are calling more urgently than ever for further development to be slowed down and for more focus to be placed on safety instead of on improving capabilities even faster (',
@@ -557,7 +587,7 @@ const en: Note = {
           to('Google', 'paceGoogle'),
           ', ',
           to('Meta', 'paceMeta'),
-          '). The problem is that no company can slow down further development on its own without being overtaken by others. On top of that, there is the geopolitical conflict between the US and China. As humanity, we have already dealt with other threatening conflicts, such as the danger of nuclear weapons in the Cold War. The difference from today’s situation, however, is that there is a third actor: the AI itself. For something to go catastrophically wrong here, it does not take broad adoption of the technology either, only a single loss of control in one of the labs.',
+          '). The problem is that no company can slow down further development on its own without being overtaken by others. On top of that, there is the geopolitical conflict between the US and China. As humanity, we have already dealt with other threatening conflicts, such as the danger of nuclear weapons in the Cold War. The difference from today’s situation, however, is that there is a third actor: the AI itself. For something to go catastrophically wrong here, it does not take broad adoption of the technology either: in a completely connected world, a single loss of control in one of the labs is enough.',
         ],
         [
           'What we need, therefore, is government regulation and international agreements. Unfortunately, political institutions are slow and currently not sufficient to keep up with the rapid progress in AI. We should create a broader understanding in society of the potential effects of AI, so that this topic moves further into the public eye and is treated with more urgency. ',
@@ -571,11 +601,11 @@ const en: Note = {
       heading: 'A test for us as humanity',
       body: [
         [
-          'The idea of this text was to make clear the effects of development that keeps advancing this fast, without slowing down and without more focus on safety, as well as the consequences this could have for us as a society. We are probably ',
+          'The idea of this text was to make clear the effects of development that keeps advancing this fast, without slowing down and without more focus on safety, as well as the consequences this could have for us as a society. We may be ',
           to('at the beginning of the singularity', 'singularity'),
           ', in which machine intelligence becomes ',
           to('exponentially better through recursive self-improvement', 'intelligenceExplosion'),
-          '. It is impossible to put into words what effects this will have. It would be humanity’s last invention, because from then on, progress would come only from machines – with or without us. Probably an idealized notion, but if you internalize this, conflicts and the competition between us as humans may become smaller after all.',
+          '. It is impossible to put into words what effects this would have. It would be humanity’s last invention, because from then on, progress would come only from machines – with or without us. That sounds like science fiction, but there is no law of nature that limits intelligence to biological brains. Intelligence can just as well arise on silicon and go far beyond ours there. Probably an idealized notion, but if you internalize this, conflicts and the competition between us as humans may become smaller after all.',
         ],
         { clips: ['gates-3'] },
         'I believe that AI really is a test for us as humanity. The more I read about this topic, the more I notice how many open questions there are. Given this uncertainty, it is completely okay not to engage with it. I only consider it dangerous to dismiss the whole thing as hype around IPOs or as a strategy to eliminate competitors. Because then the discussion shifts away from the actual subject. For myself, I have come to the conclusion that I want to actively talk about this topic. Because I think that every person, however ordinary, like me, can make their own small contribution to us getting through this transition successfully together.',
