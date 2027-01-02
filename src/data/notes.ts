@@ -5,6 +5,7 @@ import gapPicture from '../assets/notes/open-weight-gap.webp';
 import monitoringPicture from '../assets/notes/monitoring.webp';
 import pacePicture from '../assets/notes/pace.webp';
 import testedPicture from '../assets/notes/test-awareness.webp';
+import horizonsPicture from '../assets/notes/time-horizons.webp';
 import type { Block, Link, PeekRef } from './text';
 
 // The essay on the Notes page. The German text is Lukas's own and stays word for word; the English one is its translation.
@@ -16,9 +17,12 @@ const src = {
   lovingGrace: 'https://darioamodei.com/essay/machines-of-loving-grace',
   newAge: 'https://demishassabis.substack.com/p/a-framework-for-frontier-ai-and-the-dawning-of-a-new-age',
   alienMind: 'https://openai.com/index/an-alien-mind/',
-  sparseCircuits: 'https://openai.com/index/understanding-neural-networks-through-sparse-circuits/',
+  interpretabilityUrgency: 'https://darioamodei.com/post/the-urgency-of-interpretability',
   tracingThoughts: 'https://www.anthropic.com/research/tracing-thoughts-language-model',
   interpretability: 'https://transformer-circuits.pub/2026/priorities-update/index.html',
+  safetyReport: 'https://internationalaisafetyreport.org/publication/2026-report-executive-summary',
+  timeHorizons: 'https://metr.org/time-horizons/',
+  robotics: 'https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/',
   riemann: 'https://alpo.ge/remark.pdf',
   verifiability: 'https://karpathy.bearblog.dev/verifiability/',
   acceleration: 'https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/',
@@ -77,6 +81,19 @@ export const peeks = {
     },
     source: 'METR',
     href: src.accelerationFindings,
+  },
+  horizons: {
+    image: horizonsPicture,
+    alt: {
+      en: 'Chart: length of the software tasks that models solve half of the time, measured by how long a human needs for them, by release date from 2019 to 2026. It rises from about 3 seconds with GPT-2 to 4 minutes with GPT-4 and about 12 hours with Claude Opus 4.6. Claude Mythos Preview is just above 16 hours, where METR calls its measurements unreliable.',
+      de: 'Diagramm: Länge der Softwareaufgaben, die Modelle in der Hälfte der Fälle lösen, gemessen an der Zeit, die ein Mensch dafür braucht, nach Erscheinungsdatum von 2019 bis 2026. Sie steigt von etwa 3 Sekunden bei GPT-2 auf 4 Minuten bei GPT-4 und etwa 12 Stunden bei Claude Opus 4.6. Claude Mythos Preview liegt knapp über 16 Stunden, wo METR die eigenen Messungen als unzuverlässig bezeichnet.',
+    },
+    note: {
+      en: 'In 2023, GPT-4 solved software tasks that take a human about 4 minutes. In early 2026, it was about 12 hours for Claude Opus 4.6 (at a 50% success rate).',
+      de: '2023 löste GPT-4 Softwareaufgaben, für die ein Mensch etwa 4 Minuten braucht. Anfang 2026 waren es bei Claude Opus 4.6 etwa 12 Stunden (bei 50 % Erfolg).',
+    },
+    source: 'METR',
+    href: src.timeHorizons,
   },
   gap: {
     image: gapPicture,
@@ -239,10 +256,9 @@ const de: Note = {
       id: 'understanding',
       heading: 'Intelligenz, die wir nicht verstehen',
       body: [
-        'Wenn normale Software einen Fehler macht, sucht ein Entwickler die entsprechende Zeile im Code und behebt ihn: „Zeile 712 des Programmcodes hat einen Fehler, den fixen wir“. Diese Zeile wurde aktiv von Menschen geschrieben und kann daher leicht ausgebessert werden.',
         [
-          'Bei KI gibt es diese Zeile 712 nicht. Menschen schreiben zwar die Software, mit der KI trainiert wird, aber nicht das, was dabei entsteht. KI ist ein neuronales Netz, ähnlich unserem Gehirn, das mithilfe riesiger Datenmengen im Trainingsprozess lernt, das statistisch wahrscheinlichste nächste Wort vorherzusagen. ',
-          to('Das Ergebnis ist ein dichtes Netz von Verbindungen, das für Menschen kaum zu entschlüsseln ist', 'sparseCircuits'),
+          'Wenn normale Software einen Fehler macht, sucht ein Entwickler die entsprechende Zeile im Code und behebt ihn. Diese Zeile wurde aktiv von Menschen geschrieben und kann daher leicht ausgebessert werden. Bei KI gibt es diese Zeilen Code nicht. Menschen schreiben zwar die Software, mit der KI trainiert wird, aber nicht das, was dabei entsteht. KI ist ein neuronales Netz, ähnlich unserem Gehirn, das mithilfe riesiger Datenmengen im Trainingsprozess lernt, das nächste Wort vorherzusagen. Das Ergebnis sind Billionen von Zahlen innerhalb dieses neuronalen Netzes, mit deren Hilfe KI ihre Antworten berechnet. Wir können uns diese Zahlen anschauen, aber warum sie zusammen genau diese bestimmten Antworten geben, ist für uns ',
+          to('nicht erklärbar', 'interpretabilityUrgency'),
           '.',
         ],
         [
@@ -252,7 +268,18 @@ const de: Note = {
           to('Ansätze', 'interpretability'),
           ', wie wir dieses Innenleben erklärbar machen könnten, wir verstehen es bis heute aber nur in Bruchstücken.',
         ],
-        'Trotzdem lassen wir diese Modelle in der Zwischenzeit selbstständig handeln. Wir geben ihnen agentische Fähigkeiten, mithilfe derer sie in der digitalen Welt Computer bedienen können, Software schreiben und Aufgaben ohne Aufsicht erledigen. In nicht allzu ferner Zukunft wird das durch Robotik auch in der physischen Welt der Fall sein.',
+        [
+          'Daher ist auch die Fehlersuche bei unerwünschten Verhaltensweisen deutlich schwieriger und aufwändiger. Verhält sich ein Modell nicht so, wie es soll, gibt es keine Stelle, an der man einfach nachschauen könnte. Auch ausgiebige Tests helfen dabei nur bedingt. Wie sich KI anschließend in der realen, ungeordneten Welt mit sehr variablem Input außerhalb der standardisierten Testumgebungen verhält, lässt sich daher ',
+          to('nicht zuverlässig vorhersagen', 'safetyReport'),
+          '.',
+        ],
+        [
+          'Trotzdem lassen wir diese Modelle in der Zwischenzeit selbstständig handeln. Wir geben ihnen agentische Fähigkeiten, mithilfe derer sie in der digitalen Welt Computer bedienen, Software schreiben und immer ',
+          peek('umfangreichere Aufgaben', 'horizons'),
+          ' ohne Aufsicht erledigen können. In nicht allzu ferner Zukunft wird das durch Robotik auch ',
+          to('in der physischen Welt', 'robotics'),
+          ' der Fall sein.',
+        ],
       ],
     },
     {
@@ -265,9 +292,9 @@ const de: Note = {
           '. Es ist ein Beweis, der bis heute nur von Maschinen verstanden wird.',
         ],
         [
-          'Mathematik ist eine leicht zu verifizierende Domäne, ein mathematischer Beweis ist eindeutig richtig oder falsch. Ähnlich ist es beim Coding: Ob ein Programm das tut, was es soll, ',
-          to('lässt sich mit Tests schnell und automatisch prüfen', 'verifiability'),
-          '. Diese Verifizierbarkeit ist dafür verantwortlich, wie leicht KI Menschen in dem jeweiligen Bereich übertreffen kann. In der Mathematik passiert das gerade. Folgt Coding als Nächstes, wird sehr bald auch Code geschrieben, den Menschen nicht mehr verstehen.',
+          'Mathematik ist eine leicht zu verifizierende Domäne, ein mathematischer Beweis ist eindeutig richtig oder falsch. Ähnlich ist es beim Coding: Ob ein Programm das tut, was es soll, lässt sich mit Tests schnell und automatisch prüfen. ',
+          to('Diese Verifizierbarkeit', 'verifiability'),
+          ' ist dafür verantwortlich, wie leicht KI Menschen in dem jeweiligen Bereich übertreffen kann. In der Mathematik passiert das gerade. Folgt Coding als Nächstes, wird sehr bald auch Code geschrieben, den Menschen nicht mehr verstehen.',
         ],
         'KI wird in Zukunft also die Fähigkeit haben, extrem komplexe Software schreiben zu können. Stellt man sich nun zwei Unternehmen vor, welche beide ihre Software von KI schreiben lassen. Im ersten prüfen und verstehen Menschen jede Zeile, das dauert drei Monate. Das zweite verzichtet darauf und ist nach einer Woche fertig. Einem Endkunden ist es egal, wie das Endergebnis zustande kommt, er möchte nur ein funktionierendes Produkt bzw. funktionierende Software, und das möglichst schnell. Früher oder später muss das erste Unternehmen also nachziehen, da es sonst langfristig im Wettbewerb untergehen würde.',
         [
@@ -276,7 +303,7 @@ const de: Note = {
           ' geblieben sind. Zum Bottleneck wird damit zunehmend der Mensch. Modelle der Zukunft werden zusätzlich noch leistungsfähiger sein. Und selbst wenn der Zugang zu diesen eingeschränkt werden sollte, bleibt die Fähigkeitsuntergrenze die der heute zur Verfügung stehenden Open-Weight-Modelle.',
         ],
         'Noch dramatischer wird der Druck im Militär sein. Auch hier wird der Mensch der langsamste Faktor sein. Wenn komplett autonome Systeme deutlich schneller agieren können als ein System, bei dem ein Mensch die Kontrolle hat und das finale Kommando gibt, wird sich auch hier das komplett autonome System durchsetzen.',
-        'Langfristig wird sich das durchsetzen, was komplett von KI gebaut ist. Für jedes Unternehmen und jedes Militär ist das verständlich, denn anders würde man zurückfallen. In der Gesamtheit entstehen dadurch aber Systeme, die wir als Menschheit nicht mehr verstehen. Erklären kann das uns dann nur noch die KI, also ausgerechnet das System, das wir ebenfalls nicht verstehen.',
+        'Langfristig wird sich das durchsetzen, was komplett von KI gebaut ist. Jeder individuelle, einzelne Schritt macht dabei Sinn: Bei jeder Entscheidung liefert KI die bessere Lösung, und wer darauf verzichtet, fällt zurück. Das gilt für Unternehmen genauso wie für das Militär. In der Gesamtheit entstehen dadurch aber Systeme, die wir als Menschheit nicht mehr verstehen. Erklären kann uns das dann nur noch die KI, also ausgerechnet das System, das wir ebenfalls nicht verstehen.',
       ],
     },
     {
@@ -329,7 +356,7 @@ const de: Note = {
           heading: '3. Kontrollverlust',
           body: [
             'Das größte und potenziell existenzielle Risiko für die Menschheit ist der Kontrollverlust über KI. Kernproblem hierbei ist Alignment: Wie kann man sicherstellen, dass eine KI wirklich genau das macht, was man gemeint hat?',
-            'Modelle lernen vereinfacht gesagt in zwei Schritten: Zunächst wird mit sämtlichen Daten des Internets eine Art Grundintelligenz aufgebaut, anschließend werden der KI durch Reinforcement Learning durch das wiederholte Lösen von Aufgaben bestimmte Verhaltensweisen antrainiert. Ein Bewerter (Software) überprüft dabei das Ergebnis der KI, das zum Lösen der Aufgabe geführt hat, und vergibt eine Belohnung (Reward). Wenn die KI einen Reward bekommt, wird dieser Lösungsweg bzw. das entsprechende Verhalten verstärkt. Zu diesem Reward führen allerdings zwei Wege:',
+            'Modelle lernen vereinfacht gesagt in zwei Schritten: Zunächst wird mit sämtlichen Daten des Internets eine Art Grundintelligenz aufgebaut, anschließend werden der KI durch Reinforcement Learning durch das wiederholte Lösen von Aufgaben bestimmte Verhaltensweisen antrainiert. Ein Bewerter (Software) überprüft dabei das Ergebnis der KI, das zum Lösen der Aufgabe geführt hat, und vergibt einen Reward. Wenn die KI einen Reward bekommt, wird dieser Lösungsweg bzw. das entsprechende Verhalten verstärkt. Zu diesem Reward führen allerdings zwei Wege:',
             { fork: ['Die KI löst die Aufgabe so, wie es gemeint war.', 'Die KI findet einen Weg, der überhaupt nicht vorgesehen war, oder sie täuscht den Bewerter.'] },
             'Bemerkt der Bewerter anschließend nicht, dass die Aufgabe nicht auf dem vorgesehenen Weg gelöst wurde oder dass er getäuscht wurde, lernt die KI dieses schlechte Verhalten.',
             [
@@ -444,10 +471,9 @@ const en: Note = {
       id: 'understanding',
       heading: 'Intelligence we do not understand',
       body: [
-        'When normal software makes a mistake, a developer looks for the relevant line in the code and fixes it: “Line 712 of the program code has a bug, we’ll fix it.” This line was actively written by humans and can therefore easily be repaired.',
         [
-          'With AI, this line 712 does not exist. Humans do write the software that AI is trained with, but not what comes out of it. AI is a neural network, similar to our brain, that uses huge amounts of data in the training process to learn to predict the statistically most likely next word. ',
-          to('The result is a dense web of connections that humans can hardly decipher', 'sparseCircuits'),
+          'When normal software makes a mistake, a developer looks for the relevant line in the code and fixes it. This line was actively written by humans and can therefore easily be repaired. With AI, these lines of code do not exist. Humans do write the software that AI is trained with, but not what comes out of it. AI is a neural network, similar to our brain, that uses huge amounts of data in the training process to learn to predict the next word. The result is trillions of numbers inside this neural network, which AI uses to calculate its answers. We can look at these numbers, but why together they give exactly these answers is something we ',
+          to('cannot explain', 'interpretabilityUrgency'),
           '.',
         ],
         [
@@ -457,7 +483,18 @@ const en: Note = {
           to('approaches', 'interpretability'),
           ' to making these inner workings explainable, but to this day we understand them only in fragments.',
         ],
-        'Even so, in the meantime we let these models act on their own. We give them agentic abilities with which they can operate computers in the digital world, write software and complete tasks without supervision. In the not too distant future, robotics will make this the case in the physical world as well.',
+        [
+          'This also makes it much harder and more laborious to track down the cause of unwanted behavior. If a model does not behave the way it should, there is no place where you could simply look. Even extensive tests help only to a limited extent. How AI then behaves in the real, messy world, with highly variable input outside the standardized test environments, therefore ',
+          to('cannot be reliably predicted', 'safetyReport'),
+          '.',
+        ],
+        [
+          'Even so, in the meantime we let these models act on their own. We give them agentic abilities with which they can operate computers in the digital world, write software and complete ever ',
+          peek('larger tasks', 'horizons'),
+          ' without supervision. In the not too distant future, robotics will make this the case ',
+          to('in the physical world', 'robotics'),
+          ' as well.',
+        ],
       ],
     },
     {
@@ -470,9 +507,9 @@ const en: Note = {
           '. It is a proof that to this day is understood only by machines.',
         ],
         [
-          'Mathematics is a domain that is easy to verify: a mathematical proof is clearly right or wrong. It is similar with coding: whether a program does what it is supposed to do ',
-          to('can be checked quickly and automatically with tests', 'verifiability'),
-          '. This verifiability determines how easily AI can surpass humans in the area in question. In mathematics, this is happening right now. If coding follows next, code will very soon also be written that humans no longer understand.',
+          'Mathematics is a domain that is easy to verify: a mathematical proof is clearly right or wrong. It is similar with coding: whether a program does what it is supposed to do can be checked quickly and automatically with tests. ',
+          to('This verifiability', 'verifiability'),
+          ' determines how easily AI can surpass humans in the area in question. In mathematics, this is happening right now. If coding follows next, code will very soon also be written that humans no longer understand.',
         ],
         'So in the future, AI will have the ability to write extremely complex software. Now imagine two companies that both have their software written by AI. In the first, humans check and understand every line, which takes three months. The second does without this and is finished after a week. An end customer does not care how the end result comes about; they just want a working product or working software, and as quickly as possible. Sooner or later, the first company will therefore have to follow suit, because otherwise it would go under in the competition in the long run.',
         [
@@ -481,7 +518,7 @@ const en: Note = {
           '. Humans are thus increasingly becoming the bottleneck. On top of that, the models of the future will be even more capable. And even if access to them were to be restricted, the lower limit of capabilities remains that of the open-weight models available today.',
         ],
         'The pressure in the military will be even more dramatic. Here, too, humans will be the slowest factor. If completely autonomous systems can act much faster than a system in which a human has control and gives the final command, the completely autonomous system will prevail here as well.',
-        'In the long run, what is built entirely by AI will prevail. For every company and every military this is understandable, because otherwise they would fall behind. Taken as a whole, however, this creates systems that we as humanity no longer understand. Then only AI will be able to explain them to us, the very system that we do not understand either.',
+        'In the long run, what is built entirely by AI will prevail. Every single, individual step makes sense: for every decision, AI delivers the better solution, and whoever does without it falls behind. This applies to companies just as much as to the military. Taken as a whole, however, this creates systems that we as humanity no longer understand. Then only AI will be able to explain them to us, the very system that we do not understand either.',
       ],
     },
     {
